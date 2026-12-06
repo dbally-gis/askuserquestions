@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD title="What the second agent caught — Ask User Questions" description="{{CAUGHT_SUMMARY}}" path="/caught/"}}
+<script src="/src/caught.js" defer></script>
+</head>
+<body id="top">
+{{HEADER}}
+<main id="main" class="wrap">
+  <article class="article">
+    <div class="dialog hero">
+      <span class="chip">Review</span>
+      <h1 class="question">What did the second agent <em>catch?</em></h1>
+      <p class="lede">{{CAUGHT_SUMMARY}}</p>
+      <p class="byline mono">Data from the workshop's review records · compiled {{GENERATED}}</p>
+    </div>
+
+    <div class="stats">{{STATS}}</div>
+
+    {{INTRO}}
+
+    <h2>What the findings were about</h2>
+    <figure class="chart" id="categories">
+      <figcaption>
+        <p class="chart-title">Recorded findings by category</p>
+        <p class="chart-sub">Count of individual findings with a written description · hover or focus a bar for its definition</p>
+      </figcaption>
+      <div class="bars" role="list">{{BARS}}</div>
+      <div class="tooltip" role="tooltip" aria-hidden="true"></div>
+      <details class="table-view"><summary>Show as a table</summary>{{CATEGORY_TABLE}}</details>
+    </figure>
+
+    {{ANALYSIS}}
+
+    <h2>Five that stuck</h2>
+    <ul>{{NOTABLE}}</ul>
+
+    <h2>The ledger</h2>
+    <p>Every recorded finding, paraphrased. Filter by category.</p>
+    <div class="filters" role="group" aria-label="Filter findings by category">{{FILTERS}}</div>
+    <ul class="ledger" id="ledger">{{LEDGER}}</ul>
+
+    <h2 id="method">Method and limits</h2>
+    <p>{{METHOD}}</p>
+    <ul>{{CAVEATS}}</ul>
+  </article>
+</main>
+{{FOOTER}}
+</body>
+</html>

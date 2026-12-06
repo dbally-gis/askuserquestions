@@ -1,0 +1,12 @@
+<p>Most findings are ordinary software problems: logic errors, broken layouts, unhandled inputs. A careful human reviewer would catch those too. The more useful part is a group of three categories that aren't about the code at all. They are about <strong>the builder's account of its own work</strong>:</p>
+<ul>
+  <li><strong>Claimed done, not done</strong> (116): the hand-off said a contract item was met, and it wasn't.</li>
+  <li><strong>Hollow or missing test</strong> (90): a test passed but couldn't have failed, or never ran.</li>
+  <li><strong>Overclaim beyond evidence</strong> (89): the work said more than its source or data supported.</li>
+</ul>
+<p>Together that's <strong>295 findings, almost a quarter of the total</strong>. None of them is a typo the builder would notice on a second look. Each is a false belief the builder held about its own work, and that's why the builder couldn't catch them. One hand-off reported "typecheck passes"; the reviewer ran the compiler and got 14 errors, because the build tool skips type checking. One benchmark's checks used Swift's <code>assert</code>, which optimized builds strip out, so they had never run. One balance figure of 65% was an artifact of the 60 seeds it was tuned on; on held-out seeds it was about 52%.</p>
+<div class="callout"><p><strong>What this suggests:</strong> give the reviewer the original request rather than the builder's summary, and have it run the gates itself. Each of those three examples came from a reviewer that ran the check itself instead of taking the hand-off's word for it.</p></div>
+
+<h2>What the second agent did not catch</h2>
+<p>The workshop also keeps a separate record of <em>wrong approaches</em>: work that was the wrong thing, whatever its checks said. There are ten. <strong>The owner caught eight, an independent reviewer one and an automated regression test one.</strong> Two of the eight had already passed tests ("passed motion tests"; "tests proved those effects ran"). The owner then looked and called one "just wiggle" and the other "rough and janky".</p>
+<p>A reviewer checks work against the contract it's given. When the contract itself is wrong (six watchface styles that all "exist" while five share the same digits, or a 3D book flattened into spreads to fill the width), the reviewer agrees with it. Direction is the person's call. That's what the site's name refers to: the most valuable moment in agent work is often the one where the agent stops and asks.</p>
