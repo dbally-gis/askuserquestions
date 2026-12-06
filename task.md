@@ -24,4 +24,4 @@ A static site, sibling to Zero Page Labs, for the AI/agent-craft work that isn't
 - [x] Render service, GitHub repo and DNS created only after Daniel's go-ahead (2026-12-06).
 
 ## Status
-- 2026-12-06: scaffold + evidence mining started. Local only.
+- 2026-12-06: built, verified, committed locally. Publishing blocked pending repo-visibility decision (see knowledge/SESSION.md).
