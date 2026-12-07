@@ -35,6 +35,16 @@
    "same_day": 23,
    "within_2_days": 34,
    "over_7_days": 3
+  },
+  "problem_incidents_found_by_owner": {
+   "count": 5,
+   "incident_ids": [
+    "t9-3001-owner-physical-screenshot-1030",
+    "relic-1109-owner-identical-juice",
+    "t9watch-labs-nodata-owner-wrist-test-1028",
+    "relic-1114-owner-playtest",
+    "chroma-1127-owner-per-color-pacing"
+   ]
   }
  },
  "categories": [
@@ -1578,7 +1588,7 @@
    "outcome": "became_problem",
    "outcome_source": "limn/knowledge/SESSION.md:35",
    "days_to_outcome": 0,
-   "outcome_note": "In the next commit (5e0a41b, one minute after the gap's commit 2c1b3d3), GitHub flagged Python advisories, forcing a Pillow 13.0.0 update; pip-audit then reported none. The container/Docker build stayed unverified in that entry.",
+   "outcome_note": "The next commit, a minute later, patched a Python dependency (Pillow) and audited the Python runtime requirements; the container build stayed unverified in that entry.",
    "incident_id": "limn-pillow-advisory-patch-1029"
   },
   {
@@ -1923,7 +1933,7 @@
    "outcome": "became_problem",
    "outcome_source": "t9-words/knowledge/sessions/2026-11-01-release-preparation-history.md:475",
    "days_to_outcome": 0,
-   "outcome_note": "Owner's physical iPhone screenshot of TestFlight 3001 (this redesign) showed oversized LCD/handset pushing the keypad off-screen; agent notes browser-only testing missed it; fixed same day. Paid-faceplate StoreKit stays unverified.",
+   "outcome_note": "The owner's screenshot from a physical iPhone running this TestFlight build showed the display and handset art oversized; the follow-up notes that browser-only testing had missed it. Fixed the same day. Paid-faceplate StoreKit stayed unverified.",
    "incident_id": "t9-3001-owner-physical-screenshot-1030"
   },
   {
@@ -1938,7 +1948,7 @@
    "outcome": "closed_verified",
    "outcome_source": "t9-words/knowledge/sessions/2026-11-01-release-preparation-history.md:475",
    "days_to_outcome": 0,
-   "outcome_note": "The owner's physical-device screenshot of TestFlight 3001 shows the build was installed on a physical device. That screenshot exposed a layout defect, but nothing was wrong with installation itself, which is the thing this gap named.",
+   "outcome_note": "The owner's screenshot from a physical iPhone running this TestFlight build showed the display and handset art oversized; the follow-up notes that browser-only testing had missed it. Fixed the same day. Paid-faceplate StoreKit stayed unverified.",
    "incident_id": "t9-3001-owner-physical-screenshot-1030"
   },
   {
