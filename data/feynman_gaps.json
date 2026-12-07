@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-06",
- "method": "Every line beginning 'Feynman gap:' in Markdown files across the workshop's projects was collected (skipping the archive, .tmp, dependency folders, personal-finance/career projects, and six lines that were rule templates rather than real gaps); identical texts, normalised for case and punctuation, were counted once at their earliest dated occurrence, which folds copied logs in forked projects into one record. Categories were derived bottom-up from a read of 130 random lines, and each gap was assigned the single category of the first or most emphasised thing it left unverified; paraphrases and categories were produced by model readers and spot-checked, and a later category audit passed. Forward trace (second version, replacing a first trace that failed independent review): only non-vacuous gaps dated on or before 2026-11-22 were eligible (443 gaps), so each had at least 14 days for an answer. A stratified random sample of 200 (seed 20261207) was drawn, proportional to category size among eligible gaps, with at least 12 per category or all where fewer exist (owner verdict 10, other platform 6, scale/duration 3). For each sampled gap, model tracers read every later record in the same project and its siblings: later SESSION, archive and sessions entries including their Goal, Verdict and Status lines and quoted owner or tester feedback, ERRORS, FAILURES, DECISIONS, task files, and the git log since the gap date (all branches where the working tree log ended early). One rule set applied to every gap. The outcome concerns the primary thing the gap named; secondary clauses are recorded in outcome_note only. closed_verified needs a later record that explicitly checks that same thing (same device class, platform, feature or version, or its direct successor) and finds it fine; an uninspected rebuild, a simulator run or a reference photo does not count. became_problem needs a later record showing that same thing failed, was rejected or forced rework; a defect found by code reasoning or in a different setting stays still_open. superseded means the work was replaced or abandoned before the thing was checked. Everything else is still_open. Closed and problem outcomes carry a source line, days from the gap's session entry, and an incident id; gaps answered by the same later event share an id. The coordinator re-read the evidence for every non-open outcome and downgraded two problem calls to still_open (an unconfirmed device report about a saved setting; a text-selection defect that did not concern the keypad feel the gap named). An independent second search pass on 25 randomly chosen still_open gaps, by tracers who did not see the first results, changed 0 of them.",
+ "method": "Every line beginning 'Feynman gap:' in Markdown files across the workshop's projects was collected (skipping the archive, .tmp, dependency folders, private projects, and six lines that were rule templates rather than real gaps); identical texts, normalised for case and punctuation, were counted once at their earliest dated occurrence, which folds copied logs in forked projects into one record. Categories were derived bottom-up from a read of 130 random lines, and each gap was assigned the single category of the first or most emphasised thing it left unverified; paraphrases and categories were produced by model readers and spot-checked, and a later category audit passed. Forward trace (second version, replacing a first trace that failed independent review): only non-vacuous gaps dated on or before 2026-11-22 were eligible (443 gaps), so each had at least 14 days for an answer. A stratified random sample of 200 (seed 20261207) was drawn, proportional to category size among eligible gaps, with at least 12 per category or all where fewer exist (owner verdict 10, other platform 6, scale/duration 3). For each sampled gap, model tracers read every later record in the same project and its siblings: later SESSION, archive and sessions entries including their Goal, Verdict and Status lines and quoted owner or tester feedback, ERRORS, FAILURES, DECISIONS, task files, and the git log since the gap date (all branches where the working tree log ended early). One rule set applied to every gap. The outcome concerns the primary thing the gap named; secondary clauses are recorded in outcome_note only. closed_verified needs a later record that explicitly checks that same thing (same device class, platform, feature or version, or its direct successor) and finds it fine; an uninspected rebuild, a simulator run or a reference photo does not count. became_problem needs a later record showing that same thing failed, was rejected or forced rework; a defect found by code reasoning or in a different setting stays still_open. superseded means the work was replaced or abandoned before the thing was checked. Everything else is still_open. Closed and problem outcomes carry a source line, days from the gap's session entry, and an incident id; gaps answered by the same later event share an id. The coordinator re-read the evidence for every non-open outcome and downgraded two problem calls to still_open (an unconfirmed device report about a saved setting; a text-selection defect that did not concern the keypad feel the gap named). An independent second search pass on 25 randomly chosen still_open gaps, by tracers who did not see the first results, changed 0 of them.",
  "totals": {
   "gap_lines_raw": 912,
   "unique_gaps": 812,
@@ -9,8 +9,8 @@
   "traced_sample": 200,
   "eligible_for_trace": 443,
   "incidents": {
-   "closed_verified": 27,
-   "became_problem": 8
+   "closed_verified": 28,
+   "became_problem": 7
   },
   "second_pass": {
    "checked": 25,
@@ -28,13 +28,11 @@
    "owner_judgement": 10
   },
   "days_to_outcome": {
-   "n": 43,
-   "min": 0,
-   "median": 0,
-   "max": 26,
+   "n": 42,
    "same_day": 23,
    "within_2_days": 34,
-   "over_7_days": 3
+   "over_7_days": 3,
+   "max": 26
   },
   "problem_incidents_found_by_owner": {
    "count": 5,
@@ -111,16 +109,40 @@
  ],
  "outcomes": {
   "closed_verified": 34,
-  "became_problem": 9,
-  "superseded": 19,
+  "became_problem": 8,
+  "superseded": 20,
   "still_open": 138
  },
  "outcomes_by_category": {
+  "long_run": {
+   "closed_verified": 1,
+   "became_problem": 0,
+   "superseded": 0,
+   "still_open": 2
+  },
   "physical_device": {
    "closed_verified": 5,
    "became_problem": 3,
    "superseded": 9,
    "still_open": 74
+  },
+  "cross_platform": {
+   "closed_verified": 0,
+   "became_problem": 0,
+   "superseded": 0,
+   "still_open": 6
+  },
+  "source_truth": {
+   "closed_verified": 0,
+   "became_problem": 1,
+   "superseded": 0,
+   "still_open": 11
+  },
+  "partial_coverage": {
+   "closed_verified": 4,
+   "became_problem": 1,
+   "superseded": 1,
+   "still_open": 14
   },
   "human_response": {
    "closed_verified": 1,
@@ -129,40 +151,16 @@
    "still_open": 24
   },
   "platform_state": {
-   "closed_verified": 17,
+   "closed_verified": 16,
    "became_problem": 1,
-   "superseded": 0,
-   "still_open": 5
-  },
-  "partial_coverage": {
-   "closed_verified": 3,
-   "became_problem": 2,
    "superseded": 1,
-   "still_open": 14
+   "still_open": 5
   },
   "owner_judgement": {
    "closed_verified": 7,
    "became_problem": 0,
    "superseded": 1,
    "still_open": 2
-  },
-  "source_truth": {
-   "closed_verified": 0,
-   "became_problem": 1,
-   "superseded": 0,
-   "still_open": 11
-  },
-  "long_run": {
-   "closed_verified": 1,
-   "became_problem": 0,
-   "superseded": 0,
-   "still_open": 2
-  },
-  "cross_platform": {
-   "closed_verified": 0,
-   "became_problem": 0,
-   "superseded": 0,
-   "still_open": 6
   }
  },
  "gaps": [
@@ -1585,11 +1583,11 @@
    "vacuous": false,
    "text": "The audit covers published npm advisories only, not Python or container packages or other possible defects.",
    "traced": true,
-   "outcome": "became_problem",
+   "outcome": "closed_verified",
    "outcome_source": "limn/knowledge/SESSION.md:35",
    "days_to_outcome": 0,
-   "outcome_note": "The next commit, a minute later, patched a Python dependency (Pillow) and audited the Python runtime requirements; the container build stayed unverified in that entry.",
-   "incident_id": "limn-pillow-advisory-patch-1029"
+   "outcome_note": "The same session entry already records the Python dependency (Pillow) updated and a pip-audit reporting no known vulnerabilities, so the gap line was stale when written. Container build stayed unverified.",
+   "incident_id": "limn-pip-audit-same-entry-1029"
   },
   {
    "project": "limn",
@@ -1948,7 +1946,7 @@
    "outcome": "closed_verified",
    "outcome_source": "t9-words/knowledge/sessions/2026-11-01-release-preparation-history.md:475",
    "days_to_outcome": 0,
-   "outcome_note": "The owner's screenshot from a physical iPhone running this TestFlight build showed the display and handset art oversized; the follow-up notes that browser-only testing had missed it. Fixed the same day. Paid-faceplate StoreKit stayed unverified.",
+   "outcome_note": "The owner's screenshot from a physical iPhone running this TestFlight build showed the display and handset art oversized; the follow-up notes that browser-only testing had missed it. Fixed the same day. Paid-faceplate StoreKit stayed unverified. The installation was observed, but the same screenshot showed a layout defect (counted as a problem on the previous gap).",
    "incident_id": "t9-3001-owner-physical-screenshot-1030"
   },
   {
@@ -2605,11 +2603,11 @@
    "vacuous": false,
    "text": "Apple approval and public release are pending; fresh native purchase, cancel and share checks remain unobserved.",
    "traced": true,
-   "outcome": "closed_verified",
-   "outcome_source": "t9-words/knowledge/SESSION.md:654",
-   "days_to_outcome": 5,
-   "outcome_note": "1107 submission was replaced by the owner with 1108 then 1109 (same version 1.0, direct successor builds). 1.0/1109 reached Ready for Distribution with the public US page loading; an 11-05 note already said 1.0 had gone live (:435). Fresh purchase/cancel/Share on device never observed.",
-   "incident_id": "t9-v1-ready-for-distribution-1106"
+   "outcome": "superseded",
+   "outcome_source": null,
+   "days_to_outcome": null,
+   "outcome_note": "The owner cancelled the 1107 submission and replaced it; approval came only for 1109, two builds later, so this gap about 1107 was made moot.",
+   "incident_id": null
   },
   {
    "project": "relic-rack-v3",
@@ -12382,8 +12380,8 @@
  "caveats": [
   "Records span about eight weeks (2026-10-11 to 2026-12-06). Only gaps written by 2026-11-22 were traced, so each had at least 14 days; gaps from the final fortnight are excluded from outcome rates.",
   "still_open means no written evidence was found, not that nothing happened: physical tests and playtests the owner did without logging them are invisible here.",
-  "Weighting each category's sample rates by its share of eligible gaps gives about 16% checked later, 5% became a problem, 10% made moot, 69% no later word. The sample over-represents small categories (minimum 12 each).",
-  "Outcomes count gaps, not events: the 34 closed gaps trace to 27 distinct later events and the 9 problem gaps to 8, because several gaps (often restatements in consecutive entries) were answered by the same check, approval or playtest.",
+  "Weighting each category's sample rates by its share of eligible gaps gives about 16% checked later, 4% became a problem, 11% made moot, 69% no later word. The sample over-represents small categories (minimum 12 each).",
+  "Outcomes count gaps, not events: the 34 closed gaps trace to 28 distinct later events and the 8 problem gaps to 7, because several gaps (often restatements in consecutive entries) were answered by the same check, approval or playtest.",
   "Each gap is judged on its primary clause. Many name several things; a gap counted closed or a problem often has other clauses still open, recorded in outcome_note.",
   "Most closures are platform events that report themselves (an Apple build processed or approved, a deploy fingerprint matching) or owner sign-offs on content; closures of physical-device and real-people gaps are rare.",
   "Several judgement calls are recorded in outcome_note: a store approval inferred from the installed App Store build identifying that build; a beta approval shown by the next build taking the external group; an owner's general 'works on hardware' report counted for a device-interaction gap; an owner's pacing complaint after playing TestFlight builds counted as a device-playthrough problem although the record does not say 'on device'.",
@@ -12394,12 +12392,14 @@
   "Agent attribution comes from an 'Agent:' line in the entry; 231 gaps have none and are marked unknown. 133 gaps have no recoverable date and were not eligible for the trace.",
   "Deduplication is exact-text only; near-identical restatements of the same gap across entries are counted separately, which inflates the physical-device share and lets one later event answer several gaps.",
   "Problems are probably logged more reliably than quiet confirmations (a rejection forces rework; a phone check that went fine may never be written down).",
-  "Traces were produced by model readers under fixed rules, with coordinator review of every non-open outcome, not by the owner."
+  "Traces were produced by model readers under fixed rules, with coordinator review of every non-open outcome, not by the owner.",
+  "Independent check (2026-12-06): of 15 randomly chosen still_open gaps, 0 had missed later evidence (1 borderline); of 12 closed_verified gaps, 1 was wrong (corrected to made moot) and 3 were borderline calls kept as closed.",
+  "No gaps in the 'no independent review' category were old enough to trace, so that row of the outcome table is empty."
  ],
  "weighted_estimate": {
   "closed_verified": 16,
-  "became_problem": 5,
-  "superseded": 10,
+  "became_problem": 4,
+  "superseded": 11,
   "still_open": 69
  },
  "status": "draft"
