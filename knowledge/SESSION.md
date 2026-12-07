@@ -52,3 +52,10 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - S.D.G.: serves people building with AI agents, with counted evidence of what a second agent catches and what only the owner catches.
 - Feynman gap: the dataset is agent-written self-reports; a 28-row sample showed ~11% mismatches, so category counts are approximate; post-fix wording was not independently re-reviewed.
 - 2026-12-06 21:15 — commit: Prepare /gaps/: per-page build fields, shared chart script, gaps dataset checks | execution/build_site.py,execution/verify_site.py,site/caught/index.html,site/gaps/index.html,site/src/caught.js
+- 2026-12-06 21:28 — commit: Draft /gaps/: Feynman-gap dataset, prose and page (not linked or deployed) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,data/feynman_gaps_summary.md,execution/build_site.py
+
+### 2026-12-06 - /gaps/ draft: independent review FAIL
+- Draft committed locally (2c07d99); not linked, not deployed.
+- Reviewer: arithmetic correct; FAIL on traces. Confirmed by coordinator: keywords scored 1 of 5 (not "lowest possible"; t9-words content/app-store/listing.md:52); chroma purchase sheet failed (SESSION.md:1116) → a still_open gap that actually became a problem.
+- Reviewer findings not yet applied: opening anecdote mis-traced (owner's Razr reference photos, not an iPhone test); relic road notable should be superseded; font example was Large Text, not platform; 10 problems ≈ 6 distinct incidents; "two days or never" not supported in an 8-week window; still_open miss rate 2/16 clear, up to 6/16 borderline, clustered in chroma-run-ios; G&A project names (ga-editorial-desk, ga-content-pipeline) appear in the ledger.
+- Decision pending with Daniel: patch-and-soften vs re-trace with stricter rules.
