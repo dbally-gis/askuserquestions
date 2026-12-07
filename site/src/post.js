@@ -19,6 +19,14 @@
     });
   });
 
+
+  document.querySelectorAll('.steal .copy').forEach((btn) => btn.addEventListener('click', async () => {
+    const text = document.getElementById(btn.dataset.copy)?.innerText || '';
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById(btn.dataset.copy)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = 'Selected: press Cmd+C or Ctrl+C'; }
+    btn.classList.add('done'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  }));
+
   const ledger = document.querySelector('#ledger');
   if (!ledger) return;
   const PAGE = 30;

@@ -43,6 +43,18 @@ def head(title: str, description: str, path: str) -> str:
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"><link rel="stylesheet" href="/style.css">'''
 
 
+STEAL_RE = re.compile(r'\{\{STEAL ([a-z0-9-]+) title="([^"]*)"\}\}')
+
+
+def steal_block(m: re.Match) -> str:
+    """A copyable artifact ('Steal this') from content/steal/<name>.md."""
+    name, title = m.groups()
+    text = (ROOT / f'content/steal/{name}.md').read_text().strip()
+    return (f'<section class="steal" aria-labelledby="steal-{name}"><div class="steal-head"><span class="chip">Steal this</span>'
+            f'<h2 id="steal-{name}">{escape(title)}</h2><button type="button" class="copy" data-copy="steal-{name}-text">Copy</button></div>'
+            f'<pre id="steal-{name}-text" tabindex="0"><code>{escape(text)}</code></pre></section>')
+
+
 HEAD_RE = re.compile(r'\{\{HEAD title="([^"]*)" description="([^"]*)" path="([^"]*)"\}\}')
 
 
@@ -246,6 +258,7 @@ def build() -> None:
                 html = html.replace(marker, value)
         for marker, value in global_fields.items():
             html = html.replace(marker, value)
+        html = STEAL_RE.sub(steal_block, html)
         html = HEAD_RE.sub(lambda m: head(*m.groups()), html)
         html = html.replace('{{HEADER}}', HEADER).replace('{{FOOTER}}', FOOTER)
         page.write_text(html)

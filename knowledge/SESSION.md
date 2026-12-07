@@ -80,3 +80,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Feynman gap: outcomes come from written records only; a phone check or playtest nobody wrote down is invisible, and t9-words supplies 73 of the 200 traced gaps, so its release habits dominate the closures.
 - 2026-12-07 05:29 — commit: Record /gaps/ release and directive learnings | directives/write_auq_post.md,knowledge/SESSION.md,task.md
 - 2026-12-07 05:32 — commit: Start /asked/ post contract | task.md
+- 2026-12-07 05:33 — commit: Prepare /asked/: page template, field builder, dataset checks | execution/build_site.py,execution/verify_site.py,knowledge/SESSION.md,site/asked/index.html
