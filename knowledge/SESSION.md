@@ -59,3 +59,8 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Reviewer: arithmetic correct; FAIL on traces. Confirmed by coordinator: keywords scored 1 of 5 (not "lowest possible"; t9-words content/app-store/listing.md:52); chroma purchase sheet failed (SESSION.md:1116) → a still_open gap that actually became a problem.
 - Reviewer findings not yet applied: opening anecdote mis-traced (owner's Razr reference photos, not an iPhone test); relic road notable should be superseded; font example was Large Text, not platform; 10 problems ≈ 6 distinct incidents; "two days or never" not supported in an 8-week window; still_open miss rate 2/16 clear, up to 6/16 borderline, clustered in chroma-run-ios; G&A project names (ga-editorial-desk, ga-content-pipeline) appear in the ledger.
 - Decision pending with Daniel: patch-and-soften vs re-trace with stricter rules.
+- 2026-12-06 21:45 — commit: Hide G&A project names, gate draft pages, fix day plural | execution/build_site.py,execution/verify_site.py
+
+### 2026-12-06 - /caught/ G&A relabel deployed
+- Daniel: "redeploy caught with the fix now". Released from a worktree branched off origin/main with only the build/verify commits cherry-picked (no gaps data or prose), pushed as origin/main a89df07, Render Manual Deploy (Orca restarted; new Render tab, session still signed in). Live: deployment.json a89df07; /caught/ 0 G&A names, 5 "a publishing project"; /gaps/ 404; 390/1440 clean.
+- Local main has diverged from origin/main (draft gaps commits are local only). Rebase local main onto origin/main once the re-trace agent has finished writing data/feynman_gaps.json; expect 2b99025 to drop as already applied and 22b7d25 to need the same build_site.py resolution.
