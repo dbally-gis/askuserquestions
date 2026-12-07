@@ -82,3 +82,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-07 05:32 — commit: Start /asked/ post contract | task.md
 - 2026-12-07 05:33 — commit: Prepare /asked/: page template, field builder, dataset checks | execution/build_site.py,execution/verify_site.py,knowledge/SESSION.md,site/asked/index.html
 - 2026-12-07 05:47 — commit: Add 'Steal this' boxes and switch AUQ to technique-first posts | content/steal/closeout.md,content/steal/reviewer.md,directives/write_auq_post.md,execution/build_site.py,knowledge/DECISIONS.md
+- 2026-12-07 05:50 — commit: Draft /sharpen/: technique-first post with the sharpen skill and test template | content/sharpen-analysis.html,content/sharpen-intro.html,content/steal/sharpen.md,content/steal/skill-tests.md,data/sharpen.json
