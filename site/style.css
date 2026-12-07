@@ -147,3 +147,9 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 .ab-tag.on { background: var(--accent); color: var(--accent-ink); }
 .ab blockquote { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
 @media (max-width: 560px) { .ab { grid-template-columns: 1fr; } }
+
+/* Narrow screens: let the header wrap so the nav never forces horizontal scroll */
+@media (max-width: 560px) {
+  .site-header { flex-wrap: wrap; row-gap: 10px; }
+  .site-header nav { flex-wrap: wrap; gap: 8px 14px; }
+}
