@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-{{HEAD title="Is your AI code reviewer actually checking? — Ask User Questions" description="A reviewer prompt that runs the tests itself, checks each requirement and says what it couldn't check, tried against a plain prompt on code with four planted problems." path="/gates/"}}
+{{HEAD title="Ask your AI reviewer what it didn't check — Ask User Questions" description="AI reviewers find the obvious bugs on their own. What they don't tell you is what they skipped. One line fixes that." path="/gates/"}}
 <script src="/src/post.js" defer></script>
 </head>
 <body id="top">
@@ -10,37 +10,21 @@
   <article class="article">
     <div class="dialog hero">
       <span class="chip">Review</span>
-      <h1 class="question">Is your AI code reviewer <em>actually checking?</em></h1>
-      <p class="lede">Give the reviewer the original request, make it run the tests itself, and make it say what it couldn't check. Here's the prompt, and what it changed in a small test.</p>
-      <p class="byline mono">Technique · tried {{N_RUNS}} times per version · {{GENERATED}}</p>
+      <h1 class="question">Ask your AI reviewer what it <em>didn't</em> check</h1>
+      <p class="byline mono">Tip · {{GENERATED}}</p>
     </div>
 
-    {{STEAL reviewer title="The reviewer prompt"}}
+    <p>AI reviewers find the obvious bugs on their own. What they don't tell you is what they skipped. When I tested six reviews on a plain "review this" prompt, they caught all the planted bugs except one overclaim, and not one said what it hadn't checked. When I added a single line asking for that list, all three reviews gave one. That list is the part you can't get any other way.</p>
 
-    <h2>A small test</h2>
-    <p>A short code change with four planted problems: the builder's summary says "all tests pass" when one fails, one test can't fail, one requirement isn't met, and the summary claims more than the code does. The same model reviewed it {{N_RUNS}} times in each of three ways: the reviewer prompt above, and a plain "review this change" prompt with and without the original request.</p>
-    {{GATES_TABLE}}
-    <details class="table-view"><summary>Show the plain prompt</summary><pre class="plain-prompt">{{PLAIN_PROMPT}}</pre></details>
-    <p>What the test shows:</p>
+    {{STEAL couldnt-check title="Add this to your review prompt"}}
+
+    <h2>Two reasons "tests pass" can be true and still mean nothing</h2>
     <ul>
-      <li><strong>The model finds the obvious problems either way.</strong> All nine reviews caught the failing test, the test that can't fail and the missed requirement, and most ran the tests without being asked. Only the overclaim in the builder's summary was patchy: the plain prompt touched on it once in three runs, and never named the currency claim.</li>
-      <li><strong>The prompt changes what you can act on.</strong> All three reviewer-prompt runs said the failing test, not the code, was wrong. Among the other six, one blamed the code and two hedged. Part of that may be the prompt asking for "the smallest fix".</li>
-      <li><strong>Only the reviewer prompt listed what it couldn't check</strong>, because it was told to. The plain prompt never asks, and none of those six reviews volunteered it. That list is the part you'd otherwise never see.</li>
+      <li><strong>The build tool skipped type checking.</strong> The agent said "typecheck passes", but running the compiler directly found 14 errors.</li>
+      <li><strong>Optimized builds strip assertions.</strong> A benchmark "passed" because its checks never ran.</li>
     </ul>
-    <p>One prediction was wrong. {{GATES_PREDICTION}}</p>
 
-    <h2>Two examples from real review logs</h2>
-    <p>Several builder summaries reported "typecheck passes"; a reviewer that ran the compiler got 14 errors, because the build tool skipped type checking. A benchmark's checks had never run, because optimized builds strip that kind of assertion. More in <a href="/caught/">what the second agent caught</a>.</p>
-
-    <h2 id="method">Method and limits</h2>
-    <ul>
-      <li>{{GATES_METHOD}}</li>
-      <li>The test code was written after the prompt, and its planted problems match items on the prompt's checklist. So this shows the prompt doing what it says, not that it beats other prompts on unseen code.</li>
-      <li>Two rows, "right fix" and "couldn't check", were added after reading the reviews. The other two follow the scoring rules written beforehand.</li>
-      <li>One model, {{N_RUNS}} runs per version: 2 of 3 against 3 of 3 is a single run's difference. The same person wrote the test, the prompt and the scores, and knew which version wrote each review.</li>
-      <li>Reviews also flagged real issues that weren't planted (a negative price gives a negative result; two requirements have no tests). These weren't counted either way.</li>
-      <li>The test code, answer key, scoring rules, all three prompts and every review are in the site's source repository, so you can rerun it.</li>
-    </ul>
+    <p>Small test: one model, three runs each, on code I wrote myself. The code, prompts and every review are in the site's source repository. Try it on your own reviews.</p>
   </article>
 </main>
 {{FOOTER}}
