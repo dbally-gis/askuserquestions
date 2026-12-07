@@ -22,3 +22,20 @@ Verdict: pending
 ## Checkpoint Log
 
 - 2026-12-06 17:48 — commit: Record launch session state | knowledge/SESSION.md,task.md
+
+### Custom domain cutover
+
+Goal: serve the launch site at askuserquestions.com.
+Agent: OpenAI Codex
+Handoff-from: Claude Code CLI
+Handoff-type: pickup
+Status: DNS verified. The www certificate is issued. The apex moved from Certificate Error to Certificate Pending after retry.
+Verdict: pending — awaiting Daniel’s reaction.
+
+- Chrome showed both domains already configured in Render, with the apex canonical. After Daniel restored the Namecheap session, updated the existing www CNAME to `askuserquestions.onrender.com` and replaced the apex parking redirect with an A record at `216.24.57.1`.
+- Both Namecheap authoritative servers served the new web records. Public DNS still returned all five Namecheap forwarding MX records and the existing SPF include. No apex AAAA or CAA record was returned.
+- Render marked both names Verified. The www flagship URL returned HTTP 301 over validated TLS and preserved the path. The apex TLS handshake still failed when connecting to the authoritative A record. The preview homepage and flagship page each returned HTTP 200.
+
+S.D.G.: Gives readers a permanent address for the workshop’s agent-craft notes.
+Feynman gap: Verify apex TLS on the homepage and flagship page once Render issues the certificate.
+- 2026-12-06 19:52 — commit: Add the AUQ post standard directive | directives/write_auq_post.md,knowledge/INDEX.md

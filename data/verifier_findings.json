@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-06",
- "method": "Searched every project's knowledge/ files (SESSION.md, archive/, sessions/, ERRORS.md, DECISIONS.md, procedural notes) under the workshop root for recorded reviews by an agent other than the builder (fresh verifiers, independent, cross-model, Codex/Gemini/Claude reviews), excluding the root archive/ and .tmp/ directories. Each review round is one event; rounds repeated across files or copied into forked sibling projects were counted once. Builder self-checks, automated gates and the owner's own reviews were excluded, as were personal projects (finance, career, health). Findings are counted only where the record names them, then grouped into categories derived bottom-up from free-text tags; REFLECTIONS.jsonl (564 lines) and FAILURES/ (10 incidents) were analysed separately and are not added to the event totals to avoid double counting.",
+ "method": "Searched every project's knowledge/ files (SESSION.md, archive/, sessions/, ERRORS.md, DECISIONS.md, procedural notes) under the workshop root for recorded reviews by an agent other than the builder (fresh verifiers, independent, cross-model, Codex/Gemini/Claude reviews), excluding the root archive/ and .tmp/ directories. Each review round is one event; rounds repeated across files or copied into forked sibling projects were counted once. Builder self-checks, automated gates and the owner's own reviews were excluded, as were personal projects (finance, career, health). Findings are counted only where the record names them, then grouped into categories derived bottom-up from free-text tags; REFLECTIONS.jsonl (564 lines) and FAILURES/ (10 incidents) were analysed separately and are not added to the event totals to avoid double counting. Ten events first drawn from a REFLECTIONS.jsonl file were removed after review so the totals match this rule.",
  "totals": {
-  "review_events": 1665,
-  "events_with_fail": 451,
+  "review_events": 1655,
+  "events_with_fail": 444,
   "events_partial": 128,
-  "events_pass": 1086,
-  "findings_counted": 1236,
+  "events_pass": 1083,
+  "findings_counted": 1223,
   "projects": 95
  },
  "categories": [
@@ -14,13 +14,13 @@
    "id": "logic-or-state-bug",
    "label": "Logic or state bug",
    "definition": "Wrong behaviour in the running product: stale or lost state, bad calculations, races, crashes, wrong navigation.",
-   "count": 297
+   "count": 296
   },
   {
    "id": "ui-layout-break",
    "label": "UI layout break",
    "definition": "Something on screen overlaps, clips, overflows, sits off-screen or is misaligned.",
-   "count": 182
+   "count": 178
   },
   {
    "id": "wording-or-fact-error",
@@ -32,7 +32,7 @@
    "id": "polish-and-feel",
    "label": "Polish and feel",
    "definition": "Works but falls short on quality: audio mix, visual fidelity, legibility, contrast, accessibility, balance or clarity.",
-   "count": 131
+   "count": 128
   },
   {
    "id": "input-edge-case",
@@ -44,7 +44,7 @@
    "id": "claimed-done-not-done",
    "label": "Claimed done, not done",
    "definition": "A contract or spec item reported complete that was missing, unreachable, unwired or only partly applied.",
-   "count": 116
+   "count": 115
   },
   {
    "id": "hollow-test",
@@ -62,7 +62,7 @@
    "id": "regression-from-fix",
    "label": "Regression from a fix",
    "definition": "A change made to fix one thing broke or removed something that previously worked.",
-   "count": 33
+   "count": 29
   },
   {
    "id": "leak-or-exploit",
@@ -2881,25 +2881,6 @@
   },
   {
    "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-03",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 2,
-   "findings": [
-    {
-     "category": "ui-layout-break",
-     "text": "Payout summary overlapped the plinth"
-    },
-    {
-     "category": "claimed-done-not-done",
-     "text": "Charm multiplier shown without its numeric Aura delta"
-    }
-   ]
-  },
-  {
-   "project": "relic-rack-v3",
    "source": "relic-rack-v3/knowledge/archive/session_log_2026-08-22_to_2026-10-10.md",
    "date": "2026-10-03",
    "reviewer": "fresh agent (model not recorded)",
@@ -2970,21 +2951,6 @@
    "verdict": "PASS",
    "finding_count": 0,
    "findings": []
-  },
-  {
-   "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-04",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 1,
-   "findings": [
-    {
-     "category": "logic-or-state-bug",
-     "text": "Shared RNG drift broke same-deal replay comparability"
-    }
-   ]
   },
   {
    "project": "relic-rack-v3",
@@ -3639,10 +3605,6 @@
     {
      "category": "logic-or-state-bug",
      "text": "Title focus on Quit (artifact of background capture)"
-    },
-    {
-     "category": "logic-or-state-bug",
-     "text": "Receipt mixed verdict (already handled)"
     }
    ]
   },
@@ -4405,21 +4367,6 @@
   },
   {
    "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-11-05",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 1,
-   "findings": [
-    {
-     "category": "logic-or-state-bug",
-     "text": "Incorrect forecast odds labels"
-    }
-   ]
-  },
-  {
-   "project": "relic-rack-v3",
    "source": "relic-rack-v3/knowledge/SESSION.md",
    "date": "2026-11-05",
    "reviewer": "fresh agent (model not recorded)",
@@ -4427,25 +4374,6 @@
    "verdict": "PASS",
    "finding_count": 0,
    "findings": []
-  },
-  {
-   "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-11-05",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 2,
-   "findings": [
-    {
-     "category": "polish-and-feel",
-     "text": "Atlas UV sampling wrong in wax shader"
-    },
-    {
-     "category": "ui-layout-break",
-     "text": "Missing disabled tint"
-    }
-   ]
   },
   {
    "project": "relic-rack-v3",
@@ -4794,36 +4722,6 @@
   },
   {
    "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-27",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 1,
-   "findings": [
-    {
-     "category": "ui-layout-break",
-     "text": "Route cursor jumped across water"
-    }
-   ]
-  },
-  {
-   "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-27",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 1,
-   "findings": [
-    {
-     "category": "polish-and-feel",
-     "text": "Animated wagon/river motion conflicted with flattened artwork"
-    }
-   ]
-  },
-  {
-   "project": "relic-rack-v3",
    "source": "relic-rack-v3/knowledge/SESSION.md",
    "date": "2026-10-27",
    "reviewer": "fresh agent (model not recorded)",
@@ -5045,26 +4943,6 @@
      "text": "Disabled services gave no feedback; KEEP beside ADD ended encounter in one click"
     }
    ]
-  },
-  {
-   "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-20",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "PASS",
-   "finding_count": 0,
-   "findings": []
-  },
-  {
-   "project": "relic-rack-v3",
-   "source": "relic-rack-v3/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-10-22",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "PASS",
-   "finding_count": 0,
-   "findings": []
   },
   {
    "project": "relic-rack-v3",
@@ -8318,16 +8196,6 @@
    "findings": []
   },
   {
-   "project": "gnss-field-instrument",
-   "source": "gnss-field-instrument/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-11-08",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "PASS",
-   "finding_count": 0,
-   "findings": []
-  },
-  {
    "project": "gnss-field-instrument-radio",
    "source": "gnss-field-instrument-radio/knowledge/SESSION.md",
    "date": "2026-10-23",
@@ -11568,29 +11436,6 @@
    "verdict": "PASS",
    "finding_count": 0,
    "findings": []
-  },
-  {
-   "project": "t9-words",
-   "source": "t9-words/knowledge/REFLECTIONS.jsonl",
-   "date": "2026-11-07",
-   "reviewer": "fresh agent (model not recorded)",
-   "builder": "Codex",
-   "verdict": "FAIL",
-   "finding_count": 3,
-   "findings": [
-    {
-     "category": "regression-from-fix",
-     "text": "Inset regression in persistent-phone route"
-    },
-    {
-     "category": "regression-from-fix",
-     "text": "Route snapshot regression"
-    },
-    {
-     "category": "regression-from-fix",
-     "text": "Classic-motion regression"
-    }
-   ]
   },
   {
    "project": "t9-words",
@@ -16195,12 +16040,7 @@
    "builder": "Claude",
    "verdict": "PARTIAL",
    "finding_count": 1,
-   "findings": [
-    {
-     "category": "ui-layout-break",
-     "text": "Approval conditional on on-wrist midnight/day-key check with new build"
-    }
-   ]
+   "findings": []
   },
   {
    "project": "patent-search-app",
@@ -16456,7 +16296,7 @@
      "text": "Map stayed rotated to stale heading when compass became invalid"
     },
     {
-     "category": "regression-from-fix",
+     "category": "logic-or-state-bug",
      "text": "Periodic refresh cleared ready flags, blanking the face"
     },
     {
@@ -16596,7 +16436,7 @@
      "text": "Invisible x2 multiplier"
     },
     {
-     "category": "polish-and-feel",
+     "category": "logic-or-state-bug",
      "text": "Blank game-over screen"
     },
     {
@@ -22225,7 +22065,7 @@
  ],
  "notable": [
   {
-   "text": "A game's tests compared each face against the very function that chose the face, so a wrong world could never fail. One catalog change took four fresh verifier rounds to pass.",
+   "text": "A game's tests compared each face against the very function that chose the face, so a wrong world could never fail. One change set took four fresh verifier rounds to pass.",
    "source": "relic-rack-v3/knowledge/SESSION.md"
   },
   {
@@ -22237,7 +22077,7 @@
    "source": "midnight-menagerie/directives/rebuild_run_economy.md"
   },
   {
-   "text": "Earlier hand-offs said \"typecheck passes\"; a fresh reviewer ran the compiler and got 14 errors.",
+   "text": "Several hand-offs said \"typecheck passes\"; a fresh reviewer ran the compiler and got 14 errors.",
    "source": "relic-rack-v3/knowledge/archive/session_log_2026-08-22_to_2026-10-10.md"
   },
   {
@@ -22276,8 +22116,9 @@
   "Categories were assigned by keyword rules over free-text tags written during extraction; borderline findings (e.g. a stale status label) could fit two categories.",
   "Events were extracted by several agent passes with one shared brief; recall is high-effort but not audited line-by-line.",
   "REFLECTIONS.jsonl: 319 of 564 lines mention a separate review, but only 93 say it caught something specific; these are kept out of event totals.",
-  "FAILURES/: of 10 recorded wrong-approach incidents, the owner caught 8 and an independent reviewer only 1: verifiers check contracts, not whether the direction was right.",
-  "Personal projects (finance, career, health) were excluded; project names are workshop directory names."
+  "FAILURES/: of 10 recorded wrong-approach incidents, the owner caught 8, an independent reviewer 1 and an automated regression test 1: the records show checks against a contract, and none shows a reviewer judging whether the direction was right.",
+  "Personal projects (finance, career, health) were excluded; project names are workshop directory names.",
+  "An independent check of 28 randomly sampled ledger rows against their sources (2026-12-06) found 3 clear mismatches (11%) and 3 borderline category or verdict calls; those found were corrected. Treat category counts as approximate to within about ten percent."
  ],
  "side_stats": {
   "reflections": {
@@ -22292,8 +22133,8 @@
    "caught_by": {
     "owner": 8,
     "independent reviewer": 1,
-    "builder self": 1,
-    "unknown": 0
+    "unknown": 0,
+    "automated regression test": 1
    }
   },
   "verdicts_by_reviewer": {

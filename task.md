@@ -24,4 +24,15 @@ A static site, sibling to Zero Page Labs, for the AI/agent-craft work that isn't
 - [x] Render service, GitHub repo and DNS created only after Daniel's go-ahead (2026-12-06).
 
 ## Status
-- 2026-12-06: built, verified, committed locally. Publishing blocked pending repo-visibility decision (see knowledge/SESSION.md).
+- 2026-12-06: the Render preview is live. Both custom domains passed Render DNS verification after the Namecheap cutover. The www certificate is issued. Render is provisioning the apex certificate.
+
+## Custom domain verification
+- [x] Namecheap authoritative DNS returns 216.24.57.1 for the apex A record.
+- [x] Namecheap authoritative DNS returns askuserquestions.onrender.com for the www CNAME.
+- [x] Public DNS still returns the five Namecheap forwarding MX records.
+- [x] Public DNS still returns the Namecheap forwarding SPF record.
+- [x] Render marks askuserquestions.com verified.
+- [x] Render marks www.askuserquestions.com verified.
+- [ ] The apex homepage returns HTTP 200 with valid TLS.
+- [ ] The flagship page returns HTTP 200 with valid TLS.
+- [x] The HTTPS www flagship URL redirects to the apex flagship URL.
