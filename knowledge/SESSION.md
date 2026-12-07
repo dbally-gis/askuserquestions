@@ -14,4 +14,11 @@ Verdict: pending
 - Checked by the coordinator: category counts reconcile; no emails/paths/URLs/names; notables matched to sources (Swift assert -O, 14 tsc errors, 60-seed 65%→52%, patent no-go reversal, invented NASA captions, 3-band formula); FAILURES claim recounted by hand: 10 incidents after collapsing the duplicated GNSS record — owner 8, independent reviewer 1 (wrist-museum), regression test 1 (relic-rack-v3 illustrated_namespace).
 - Checks: build + verify_site PASS; Chrome light/dark at 390/1440 on all pages: overflow 0, no console errors; ledger paging/filter/tooltip tested (qa scripts in session scratchpad; Playwright from ~/Git/budget-dashboard/.venv).
 - Deploy plan (approved by Daniel "once the data's ready"): GitHub repo → Render static site from render.yaml → Namecheap A `@` 216.24.57.1 + CNAME `www` → new onrender host (read existing records first, keep mail) → verify TLS + live pages.
-- Open: repo visibility decision (public like ZPL vs private), then the deploy steps above.
+- 2026-12-06: Daniel chose public. Repo https://github.com/dbally-gis/askuserquestions (main). Render static site srv-dcb0fh3rjlhs73bi2v5g in workspace globe-and-atlas, Ungrouped (like ZPL), created from the public repo URL (no GitHub app); build `python3 execution/build_site.py && python3 execution/verify_site.py`, publish `dist`. First deploy dep-dcb0fhbrjlhs73bi2vug live: https://askuserquestions.onrender.com, deployment.json source_commit 550fe14. Auto-deploy state not confirmed; render.yaml headers are NOT applied (manual service, not a Blueprint) — add via the Headers page.
+- Blocker: Render Settings > Custom Domains panel stays "Loading..." in Orca's browser (ZPL's too); one 429 seen earlier. Domains not yet added.
+- Current public DNS (Namecheap BasicDNS): A @ 192.64.119.22 (parking), www → parkingpage.namecheap.com; MX eforward1-5.registrar-servers.com + TXT SPF include:spf.efwd.registrar-servers.com (Namecheap email forwarding) — KEEP MX/TXT when replacing the parking records.
+- Open: add askuserquestions.com + www in Render; Namecheap A @ 216.24.57.1, CNAME www askuserquestions.onrender.com (confirm the targets Render shows); verify TLS and live pages.
+
+## Checkpoint Log
+
+- 2026-12-06 17:48 — commit: Record launch session state | knowledge/SESSION.md,task.md
