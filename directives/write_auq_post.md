@@ -41,3 +41,9 @@ Each item is pass/fail.
 ### 2026-12-06 — /caught/ (first post)
 - Self-check passed items 1–5, 7 and 8; items 6 and 9 were added after Daniel asked what makes a good post. The independent review was run after the page was built, not before: run it before the domain goes live next time.
 - A 1,236-item ledger rendered in full made a 113,000 px page; page it (30 at a time) with JS while keeping the full list for no-JS readers.
+
+### 2026-12-07 — /gaps/ (second post)
+- Forward-tracing outcomes is where model readers go wrong: the first trace failed review (wrong opening anecdote, 10 "problems" that were 6 incidents, closures that rested on uninspected rebuilds) and moved the headline from 81% to 69% once redone. For trace-style data: trace only items old enough to have an answer (here 14 days), count incidents not lines, read Goal/Verdict/feedback lines where human checks are recorded, and have the tracer re-search a sample of its own "no answer" calls.
+- Never put a dataset paraphrase in quotation marks. Quote only verbatim source text; the first draft opened on a paraphrase in quotes.
+- Keep prose numbers as data markers (`{{...}}` filled by build_site.py); two rounds of corrections moved every figure and no hand-typed number went stale.
+- Mark unreviewed datasets `"status": "draft"`; the build leaves them out unless `AUQ_DRAFTS=1`, so a deploy of something else can't publish them.

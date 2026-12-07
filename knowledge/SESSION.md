@@ -68,3 +68,13 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-06 22:10 — commit: Rewrite /gaps/ on the strict re-trace (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,execution/build_site.py
 - 2026-12-06 22:16 — commit: Apply second /gaps/ review fixes (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,knowledge/SESSION.md
 - 2026-12-07 05:22 — commit: Record decision: G&A-org project names may appear as plain text | AGENTS.md,knowledge/DECISIONS.md,knowledge/SESSION.md
+- 2026-12-07 05:24 — commit: Publish /gaps/: link from home and nav, remove draft flag | data/feynman_gaps.json,execution/build_site.py,knowledge/SESSION.md,site/index.html,task.md
+
+### 2026-12-07 - /gaps/ published
+- Daniel: "publish gaps". Draft flag removed; home dialog option 2 and header nav "Gaps" added. Pushed db18c0f (fast-forward), Render Manual Deploy; live deployment.json db18c0f.
+- Live: /, /caught/, /gaps/, /sitemap.xml 200; home links /gaps/; headers present; 390/1440 overflow 0, no console errors.
+- Final numbers: 812 unique gaps / 63 projects; 200 of 443 eligible traced (seed 20261207); 34 checked later, 8 problem (7 incidents, 5 owner-found), 20 made moot, 138 no later word; weighted 16/4/11/69%. Independent reviews: first trace FAIL → re-trace; second review FAIL on wording + 2 traces → fixed; still_open miss 0/15; final wording not re-reviewed (build/verify/render read/browser QA).
+- Decision: G&A-org project names may appear as plain text (DECISIONS.md 2026-12-07).
+- Status: live. Verdict: pending.
+- S.D.G.: serves people who end agent sessions with a "what I didn't check" line, by showing which of those lines ever get answered and which only a person can close.
+- Feynman gap: outcomes come from written records only; a phone check or playtest nobody wrote down is invisible, and t9-words supplies 73 of the 200 traced gaps, so its release habits dominate the closures.

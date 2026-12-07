@@ -33,8 +33,8 @@ A static site, sibling to Zero Page Labs, for the AI/agent-craft work that isn't
 - [x] Public DNS still returns the Namecheap forwarding SPF record.
 - [x] Render marks askuserquestions.com verified.
 - [x] Render marks www.askuserquestions.com verified.
-- [ ] The apex homepage returns HTTP 200 with valid TLS.
-- [ ] The flagship page returns HTTP 200 with valid TLS.
+- [x] The apex homepage returns HTTP 200 with valid TLS.
+- [x] The flagship page returns HTTP 200 with valid TLS.
 - [x] The HTTPS www flagship URL redirects to the apex flagship URL.
 
 ---
