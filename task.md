@@ -36,3 +36,31 @@ A static site, sibling to Zero Page Labs, for the AI/agent-craft work that isn't
 - [ ] The apex homepage returns HTTP 200 with valid TLS.
 - [ ] The flagship page returns HTTP 200 with valid TLS.
 - [x] The HTTPS www flagship URL redirects to the apex flagship URL.
+
+---
+
+# Task: "What happened to what the agent didn't check?" (/gaps/) — started 2026-12-06
+
+Daniel: "start the feynman gap post". Standard: `directives/write_auq_post.md`.
+
+## Spine (draft; turn pending data)
+- Question (sharpened from "what do agents admit they didn't check?" → bolder): what happened to the things agents said they hadn't checked?
+- Tension: every session ends with a Feynman-gap line; is it a working tool or a ritual?
+- Artifact: a gap line that later became a problem (pending data).
+- Evidence: 889 raw lines / 70 projects; categories for all unique gaps; forward trace of a stratified sample.
+- Turn: pending — the outcome split.
+- Takeaway: pending — one practice about gap lines.
+
+## Acceptance Criteria
+- [ ] `data/feynman_gaps.json` exists with method, caveats and a source on every gap.
+- [ ] `verify_site.py` dataset checks pass for the gaps file.
+- [ ] Coordinator spot-checks ≥5 traced outcomes against their sources.
+- [ ] Coordinator privacy scan of the gaps dataset finds no emails, paths, URLs or private names.
+- [ ] The one-sentence finding passes the directive's "new" test.
+- [ ] Prose numbers come from data markers, not hand-typed figures.
+- [ ] /gaps/ has no horizontal overflow at 390 px.
+- [ ] /gaps/ has no horizontal overflow at 1440 px.
+- [ ] /gaps/ loads with no console errors in light mode.
+- [ ] /gaps/ loads with no console errors in dark mode.
+- [ ] An independent agent reviews the built page against sources before release.
+- [ ] Daniel approves before the page is linked from home and deployed.

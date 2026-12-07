@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD title="What happened to what the agent didn't check — Ask User Questions" description="{{GAPS_SUMMARY}}" path="/gaps/"}}
+<script src="/src/post.js" defer></script>
+</head>
+<body id="top">
+{{HEADER}}
+<main id="main" class="wrap">
+  <article class="article">
+    <div class="dialog hero">
+      <span class="chip">Gap</span>
+      <h1 class="question">What happened to what the agent <em>didn't check?</em></h1>
+      <p class="lede">{{GAPS_SUMMARY}}</p>
+      <p class="byline mono">Data from the workshop's session close-outs · compiled {{GENERATED}}</p>
+    </div>
+
+    <div class="stats">{{STATS}}</div>
+
+    {{INTRO}}
+
+    <h2>What went unchecked</h2>
+    <figure class="chart" id="categories">
+      <figcaption>
+        <p class="chart-title">Unverified items by category</p>
+        <p class="chart-sub">Unique "Feynman gap" items · hover or focus a bar for its definition</p>
+      </figcaption>
+      <div class="bars" role="list">{{BARS}}</div>
+      <div class="tooltip" role="tooltip" aria-hidden="true"></div>
+      <details class="table-view"><summary>Show as a table</summary>{{CATEGORY_TABLE}}</details>
+    </figure>
+
+    <h2>What happened next</h2>
+    <figure class="chart" id="outcomes">
+      <figcaption>
+        <p class="chart-title">Outcome of each traced gap</p>
+        <p class="chart-sub">A stratified sample of {{N_TRACED}} gaps, followed forward through later records</p>
+      </figcaption>
+      <div class="bars" role="list">{{OUTCOME_BARS}}</div>
+      <div class="tooltip" role="tooltip" aria-hidden="true"></div>
+      <details class="table-view"><summary>Show as a table</summary>{{OUTCOME_TABLE}}</details>
+      <details class="table-view"><summary>Outcomes by gap category</summary>{{CROSS_TABLE}}</details>
+    </figure>
+
+    {{ANALYSIS}}
+
+    <h2>Five that stuck</h2>
+    <ul>{{NOTABLE}}</ul>
+
+    <h2>The traced gaps</h2>
+    <p>Each traced gap, paraphrased, with what the later record says. Filter by outcome.</p>
+    <div class="filters" role="group" aria-label="Filter traced gaps by outcome">{{FILTERS}}</div>
+    <ul class="ledger" id="ledger">{{LEDGER}}</ul>
+
+    <h2 id="method">Method and limits</h2>
+    <p>{{METHOD}}</p>
+    <ul>{{CAVEATS}}</ul>
+  </article>
+</main>
+{{FOOTER}}
+</body>
+</html>

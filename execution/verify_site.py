@@ -98,6 +98,44 @@ def verify() -> list[str]:
             errors.append(f'category {c["id"]}: count {c["count"]} != listed findings {counted.get(c["id"], 0)}')
     if sum(counted.values()) != data['totals']['findings_counted']:
         errors.append(f'totals.findings_counted {data["totals"]["findings_counted"]} != listed {sum(counted.values())}')
+    errors.extend(verify_gaps())
+    return errors
+
+
+def verify_gaps() -> list[str]:
+    """Consistency checks for data/feynman_gaps.json, when present."""
+    path = ROOT / 'data/feynman_gaps.json'
+    if not path.is_file():
+        return []
+    errors: list[str] = []
+    data = json.loads(path.read_text())
+    gaps, t = data['gaps'], data['totals']
+    cat_ids = {c['id'] for c in data['categories']}
+    outcomes = {'closed_verified', 'became_problem', 'superseded', 'still_open'}
+    for g in gaps:
+        if not g.get('source') or not g.get('project'):
+            errors.append(f'gap without source: {g.get("text", "")[:60]}')
+        if g['category'] not in cat_ids:
+            errors.append(f'gap with unknown category {g["category"]}')
+        if g.get('traced') and g.get('outcome') not in outcomes:
+            errors.append(f'traced gap without a valid outcome: {g.get("text", "")[:60]}')
+        if g.get('outcome') in {'closed_verified', 'became_problem'} and not g.get('outcome_source'):
+            errors.append(f'{g["outcome"]} gap without evidence source: {g.get("text", "")[:60]}')
+    for c in data['categories']:
+        n = sum(1 for g in gaps if g['category'] == c['id'])
+        if n != c['count']:
+            errors.append(f'gaps category {c["id"]}: count {c["count"]} != listed {n}')
+    traced = [g for g in gaps if g.get('traced')]
+    for k in outcomes:
+        n = sum(1 for g in traced if g['outcome'] == k)
+        if n != data['outcomes'].get(k, 0):
+            errors.append(f'gaps outcome {k}: count {data["outcomes"].get(k, 0)} != listed {n}')
+    if len(traced) != t['traced_sample']:
+        errors.append(f'gaps traced_sample {t["traced_sample"]} != listed {len(traced)}')
+    if len(gaps) != t['unique_gaps']:
+        errors.append(f'gaps unique_gaps {t["unique_gaps"]} != listed {len(gaps)}')
+    if sum(1 for g in gaps if g.get('vacuous')) != t['vacuous']:
+        errors.append('gaps vacuous total differs from listed')
     return errors
 
 

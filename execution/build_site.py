@@ -46,58 +46,140 @@ def head(title: str, description: str, path: str) -> str:
 HEAD_RE = re.compile(r'\{\{HEAD title="([^"]*)" description="([^"]*)" path="([^"]*)"\}\}')
 
 
-def caught_fields() -> dict[str, str]:
-    """Render the /caught/ placeholders from the findings dataset."""
+def bar_rows(rows: list[dict], unit: str) -> str:
+    """Single-series horizontal bars: rows need id, label, definition, count."""
+    top = max((r['count'] for r in rows), default=0) or 1
+    return ''.join(
+        f'<div class="bar-row" role="listitem" tabindex="0" data-label="{escape(r["label"], quote=True)}" '
+        f'data-count="{r["count"]}" data-unit="{escape(unit, quote=True)}" data-definition="{escape(r["definition"], quote=True)}">'
+        f'<span class="bar-label">{escape(r["label"])}</span><span class="bar-track">'
+        f'<span class="bar-fill" style="width:{r["count"] / top * 100:.1f}%"></span>'
+        f'<span class="bar-value">{r["count"]:,}</span></span></div>' for r in rows)
+
+
+def def_table(rows: list[dict], first: str, unit: str) -> str:
+    return (f'<table><thead><tr><th>{escape(first)}</th><th>Definition</th><th class="num">{escape(unit.capitalize())}</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td>{escape(r["label"])}</td><td>{escape(r["definition"])}</td><td class="num">{r["count"]:,}</td></tr>' for r in rows)
+            + '</tbody></table>')
+
+
+def stat_tiles(pairs: list[tuple[str, int | str]]) -> str:
+    return ''.join(f'<div class="stat"><b>{v:,}</b><span>{escape(k)}</span></div>' if isinstance(v, int)
+                   else f'<div class="stat"><b>{escape(v)}</b><span>{escape(k)}</span></div>' for k, v in pairs)
+
+
+def filter_buttons(rows: list[dict]) -> str:
+    return '<button type="button" data-filter="all" aria-pressed="true">All</button>' + ''.join(
+        f'<button type="button" data-filter="{escape(r["id"], quote=True)}" aria-pressed="false">{escape(r["label"])} · {r["count"]:,}</button>' for r in rows)
+
+
+def ledger_item(category: str, meta: list[str], text: str) -> str:
+    m = ' · '.join(x for x in meta if x)
+    return f'<li data-category="{escape(category, quote=True)}"><div class="meta">{escape(m)}</div><div class="text">{escape(text)}</div></li>'
+
+
+def common_fields(data: dict) -> dict[str, str]:
+    return {
+        '{{NOTABLE}}': ''.join(f'<li>{escape(n["text"])} <span class="mono">({escape(n["source"].split("/")[0])})</span></li>' for n in data['notable'][:5]),
+        '{{METHOD}}': escape(data['method']),
+        '{{CAVEATS}}': ''.join(f'<li>{escape(c)}</li>' for c in data['caveats']),
+        '{{GENERATED}}': escape(data['generated']),
+    }
+
+
+def fragments(slug: str) -> dict[str, str]:
+    """Hand-written prose for a post, inserted before data markers so prose may use them."""
+    return {f'{{{{{k}}}}}': (f.read_text() if (f := ROOT / f'content/{slug}-{k.lower()}.html').is_file() else '')
+            for k in ('INTRO', 'ANALYSIS')}
+
+
+def caught_fields() -> tuple[dict[str, str], dict[str, str]]:
+    """Global and page fields for /caught/ from the findings dataset."""
     data = json.loads((ROOT / 'data/verifier_findings.json').read_text())
     cats = sorted(data['categories'], key=lambda c: -c['count'])
     labels = {c['id']: c['label'] for c in cats}
     t = data['totals']
-    top = max(c['count'] for c in cats) or 1
-    bars = ''.join(
-        f'<div class="bar-row" role="listitem" tabindex="0" data-label="{escape(c["label"], quote=True)}" '
-        f'data-count="{c["count"]}" data-definition="{escape(c["definition"], quote=True)}">'
-        f'<span class="bar-label">{escape(c["label"])}</span><span class="bar-track">'
-        f'<span class="bar-fill" style="width:{c["count"] / top * 100:.1f}%"></span>'
-        f'<span class="bar-value">{c["count"]}</span></span></div>' for c in cats)
-    table = ('<table><thead><tr><th>Category</th><th>Definition</th><th class="num">Findings</th></tr></thead><tbody>'
-             + ''.join(f'<tr><td>{escape(c["label"])}</td><td>{escape(c["definition"])}</td><td class="num">{c["count"]}</td></tr>' for c in cats)
-             + '</tbody></table>')
-    stats = ''.join(f'<div class="stat"><b>{v:,}</b><span>{escape(k)}</span></div>' for k, v in (
-        ('review events recorded', t['review_events']),
-        ('ended in a FAIL verdict', t['events_with_fail']),
-        ('individual findings described', t['findings_counted']),
-        ('projects', t['projects'])))
-    items = []
-    for e in data['events']:
-        for f in e.get('findings', []):
-            meta = ' · '.join(x for x in (e.get('date') or 'undated', e['project'], f'{e.get("builder", "unknown")} built', f'{e.get("reviewer", "unknown")} reviewed', labels.get(f['category'], f['category'])) if x)
-            items.append(f'<li data-category="{escape(f["category"], quote=True)}"><div class="meta">{escape(meta)}</div><div class="text">{escape(f["text"])}</div></li>')
-    filters = '<button type="button" data-filter="all" aria-pressed="true">All</button>' + ''.join(
-        f'<button type="button" data-filter="{escape(c["id"], quote=True)}" aria-pressed="false">{escape(c["label"])} · {c["count"]}</button>' for c in cats)
-    notable = ''.join(f'<li>{escape(n["text"])} <span class="mono">({escape(n["source"].split("/")[0])})</span></li>' for n in data['notable'][:5])
-    fragments = {k: (ROOT / f'content/caught-{k.lower()}.html') for k in ('INTRO', 'ANALYSIS')}
-    out = {
-        '{{STATS}}': stats, '{{BARS}}': bars, '{{CATEGORY_TABLE}}': table, '{{LEDGER}}': ''.join(items),
-        '{{FILTERS}}': filters, '{{NOTABLE}}': notable, '{{METHOD}}': escape(data['method']),
-        '{{CAVEATS}}': ''.join(f'<li>{escape(c)}</li>' for c in data['caveats']),
-        '{{GENERATED}}': escape(data['generated']),
-        '{{CAUGHT_SUMMARY}}': escape(data.get('summary') or
-            f'{t["review_events"]:,} independent reviews across {t["projects"]} agent-built projects: what they found that the builder had missed.', quote=True),
+    items = [ledger_item(f['category'], [e.get('date') or 'undated', e['project'], f'{e.get("builder", "unknown")} built',
+                                         f'{e.get("reviewer", "unknown")} reviewed', labels.get(f['category'], f['category'])], f['text'])
+             for e in data['events'] for f in e.get('findings', [])]
+    summary = escape(data.get('summary') or f'{t["review_events"]:,} independent reviews across {t["projects"]} agent-built projects: what they found that the builder had missed.', quote=True)
+    page = {
+        '{{STATS}}': stat_tiles([('review events recorded', t['review_events']), ('ended in a FAIL verdict', t['events_with_fail']),
+                                 ('individual findings described', t['findings_counted']), ('projects', t['projects'])]),
+        '{{BARS}}': bar_rows(cats, 'findings'), '{{CATEGORY_TABLE}}': def_table(cats, 'Category', 'findings'),
+        '{{LEDGER}}': ''.join(items), '{{FILTERS}}': filter_buttons(cats), **common_fields(data),
     }
-    for key, file in fragments.items():
-        out[f'{{{{{key}}}}}'] = file.read_text() if file.is_file() else ''
-    return out
+    return {'{{CAUGHT_SUMMARY}}': summary}, page
+
+
+def gaps_fields() -> tuple[dict[str, str], dict[str, str]]:
+    """Global and page fields for /gaps/ from the Feynman-gap dataset (absent until the data exists)."""
+    path = ROOT / 'data/feynman_gaps.json'
+    if not path.is_file():
+        return {}, {}
+    data = json.loads(path.read_text())
+    t, o = data['totals'], data['outcomes']
+    cats = sorted(data['categories'], key=lambda c: -c['count'])
+    labels = {c['id']: c['label'] for c in cats}
+    outcome_defs = {
+        'closed_verified': ('Checked later', 'A later record explicitly verifies the thing the gap named.'),
+        'became_problem': ('Became a problem', 'A later record shows the unchecked thing failed or caused rework.'),
+        'superseded': ('Made moot', 'The work was replaced or abandoned, so the gap stopped mattering.'),
+        'still_open': ('No later word', 'No later record says either way.'),
+    }
+    outs = [{'id': k, 'label': v[0], 'definition': v[1], 'count': o.get(k, 0)} for k, v in outcome_defs.items()]
+    traced = [g for g in data['gaps'] if g.get('traced')]
+    olabel = {r['id']: r['label'] for r in outs}
+    items = [ledger_item(g['outcome'], [g.get('date') or 'undated', g['project'], labels.get(g['category'], g['category']), olabel.get(g['outcome'], g['outcome']),
+                                        f'after {g["days_to_outcome"]} days' if g.get('days_to_outcome') is not None else ''],
+                         g['text'] + (f' → {g["outcome_note"]}' if g.get('outcome_note') else '')) for g in traced]
+    by_cat = data.get('outcomes_by_category', {})
+    keys = [r['id'] for r in outs]
+    cross = ('<table><thead><tr><th>Gap category</th>' + ''.join(f'<th class="num">{escape(r["label"])}</th>' for r in outs) + '</tr></thead><tbody>'
+             + ''.join('<tr><td>' + escape(c['label']) + '</td>' + ''.join(f'<td class="num">{by_cat.get(c["id"], {}).get(k, 0)}</td>' for k in keys) + '</tr>' for c in cats)
+             + '</tbody></table>')
+    pct = lambda n, d: f'{round(n / d * 100)}%' if d else '0%'
+    n_tr = t['traced_sample']
+    summary = escape(data.get('summary') or f'{t["unique_gaps"]:,} things agents said they had not checked, across {t["projects"]} projects, and what happened to them.', quote=True)
+    page = {
+        '{{STATS}}': stat_tiles([('unverified items named', t['unique_gaps']), ('projects', t['projects']),
+                                 ('traced to see what happened', n_tr), ('of traced gaps: no later word', pct(o.get('still_open', 0), n_tr))]),
+        '{{BARS}}': bar_rows(cats, 'gaps'), '{{CATEGORY_TABLE}}': def_table(cats, 'Category', 'gaps'),
+        '{{OUTCOME_BARS}}': bar_rows(outs, 'traced gaps'), '{{OUTCOME_TABLE}}': def_table(outs, 'Outcome', 'traced gaps'),
+        '{{CROSS_TABLE}}': cross, '{{LEDGER}}': ''.join(items), '{{FILTERS}}': filter_buttons(outs), **common_fields(data),
+        '{{N_UNIQUE}}': f'{t["unique_gaps"]:,}', '{{N_RAW}}': f'{t["gap_lines_raw"]:,}', '{{N_PROJECTS}}': str(t['projects']),
+        '{{N_VACUOUS}}': f'{t["vacuous"]:,}', '{{N_TRACED}}': f'{n_tr:,}',
+        **{f'{{{{N_{k.upper()}}}}}': f'{o.get(k, 0):,}' for k in keys},
+        **{f'{{{{PCT_{k.upper()}}}}}': pct(o.get(k, 0), n_tr) for k in keys},
+    }
+    return {'{{GAPS_SUMMARY}}': summary}, page
+
+
+PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields)}
 
 
 def build() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SITE, DIST)
-    fields = caught_fields()
+    global_fields: dict[str, str] = {}
+    page_fields: dict[str, tuple[str, dict[str, str]]] = {}
+    for rel, (slug, fn) in PAGES.items():
+        g, f = fn()
+        if not f:  # no dataset yet: leave the page out rather than ship empty markers
+            shutil.rmtree(DIST / Path(rel).parent, ignore_errors=True)
+            continue
+        global_fields.update(g)
+        page_fields[rel] = (slug, f)
     pages = sorted(DIST.rglob('*.html'))
     for page in pages:
         html = page.read_text()
-        for marker, value in fields.items():
+        rel = page.relative_to(DIST).as_posix()
+        if rel in page_fields:
+            slug, fields = page_fields[rel]
+            for marker, value in {**fragments(slug), **fields}.items():
+                html = html.replace(marker, value)
+        for marker, value in global_fields.items():
             html = html.replace(marker, value)
         html = HEAD_RE.sub(lambda m: head(*m.groups()), html)
         html = html.replace('{{HEADER}}', HEADER).replace('{{FOOTER}}', FOOTER)

@@ -1,10 +1,10 @@
-// Bar tooltips and a filtered, paged ledger for /caught/. Without this script the page shows every finding.
+// Bar tooltips and a filtered, paged ledger for data posts (/caught/, /gaps/). Without this script the page shows every finding.
 (() => {
-  const chart = document.querySelector('#categories');
-  if (chart) {
+  document.querySelectorAll('figure.chart').forEach((chart) => {
     const tip = chart.querySelector('.tooltip');
+    if (!tip) return;
     const show = (row) => {
-      tip.textContent = `${row.dataset.label}: ${row.dataset.count} findings. ${row.dataset.definition}`;
+      tip.textContent = `${row.dataset.label}: ${Number(row.dataset.count).toLocaleString()} ${row.dataset.unit || 'items'}. ${row.dataset.definition}`;
       const c = chart.getBoundingClientRect(), r = row.getBoundingClientRect();
       tip.style.left = `${Math.max(0, Math.min(r.left - c.left + 12, c.width - 290))}px`;
       tip.style.top = `${r.bottom - c.top + 6}px`;
@@ -17,7 +17,7 @@
       row.addEventListener('mouseleave', hide);
       row.addEventListener('blur', hide);
     });
-  }
+  });
 
   const ledger = document.querySelector('#ledger');
   if (!ledger) return;
