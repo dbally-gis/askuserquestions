@@ -102,3 +102,14 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-07 07:20 — commit: Draft /gates/: reviewer prompt tested against plain prompts on a four-defect fixture | data/gates-fixture/SCORING.md,data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/gates/index.html
 - 2026-12-07 07:23 — commit: Apply /gates/ review fixes: modest claims, plain prompt shown, full limits | data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/gates/index.html,site/style.css
 - 2026-12-07 07:24 — commit: Fit the /gates/ results table on phones; plain wording for the prediction | data/gates.json,knowledge/SESSION.md,site/style.css
+- 2026-12-07 07:39 — commit: Publish /gates/: home option 2, Review nav link | data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/index.html,task.md
+
+### 2026-12-07 - /gates/ published
+- Daniel: "publish gates". Home: 1 sharpen, 2 gates, 3 caught, 4 gaps; nav gains "Review". Live 5722233; 390/1440 clean, 320/360 no overflow; /asked/ still 404.
+- Test: data/gates-fixture/ (4 planted problems, answer key + scoring rules committed before reading outputs), 3 runs × 3 versions on claude-opus-4-7 (data/gates.json holds prompts, outputs, scores). Results: defects 10/12 plain, 12/12 no-request, 12/12 reviewer; right fix 2/1/3 of 3; showed test run 2/2/3; couldn't-check 0/0/3.
+- Honesty notes on the page: pre-registered prediction was wrong; two rows added after reading; fixture written after the prompt to match its checklist (shows the prompt doing what it says, not superiority); one model, n=3, unblinded author scoring.
+- Independent review: FAIL → fixed (rescore of plain_1, causal claims softened, limits, plain wording, plain prompt shown). Not re-reviewed after fixes.
+- Unrelated: another session created a worktree at plus_git_hub/ (branch dbally-gis/plus_git_hub, 06:44). Left untouched; excluded locally in .git/info/exclude after it was briefly swept into a commit (removed by amend before push).
+- Status: live. Verdict: pending.
+- S.D.G.: serves people using AI code reviewers, with a prompt they can paste and a plain account of what it changes: the fix and the blind spots, not the bug count.
+- Feynman gap: one small fixture built to the prompt's own checklist, one model, three runs per version; whether the prompt helps on real, unseen changes is untested.

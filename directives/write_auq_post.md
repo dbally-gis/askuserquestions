@@ -50,3 +50,9 @@ Each item is pass/fail.
 - Never put a dataset paraphrase in quotation marks. Quote only verbatim source text; the first draft opened on a paraphrase in quotes.
 - Keep prose numbers as data markers (`{{...}}` filled by build_site.py); two rounds of corrections moved every figure and no hand-typed number went stale.
 - Mark unreviewed datasets `"status": "draft"`; the build leaves them out unless `AUQ_DRAFTS=1`, so a deploy of something else can't publish them.
+
+### 2026-12-07 — /gates/ (testing a technique)
+- Build the test before the artifact, or from an outside source, not from the artifact's own checklist; otherwise the test can only show the artifact doing what it says. If you can't, say so on the page.
+- Give the compared versions identical inputs and vary one thing at a time. Adding a no-request version separated "what the reviewer is given" from "how it is asked".
+- Commit scoring rules and any prediction before reading outputs, and disclose every row added afterwards. A wrong prediction stays on the page.
+- Run QA as its own step and read its exit status before pushing (ERRORS.md 2026-12-07).
