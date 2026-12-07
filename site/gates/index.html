@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD title="Is your AI code reviewer actually checking? — Ask User Questions" description="A reviewer prompt that runs the tests itself, audits each requirement and says what it couldn't check, tested against a plain prompt on code with four planted bugs." path="/gates/"}}
+<script src="/src/post.js" defer></script>
+</head>
+<body id="top">
+{{HEADER}}
+<main id="main" class="wrap">
+  <article class="article">
+    <div class="dialog hero">
+      <span class="chip">Review</span>
+      <h1 class="question">Is your AI code reviewer <em>actually checking?</em></h1>
+      <p class="lede">Give the reviewer the original request, make it run the tests itself, and make it say what it couldn't check. Here's the prompt, and a test of what it changes.</p>
+      <p class="byline mono">Technique · tested {{N_RUNS}} times per version · {{GENERATED}}</p>
+    </div>
+
+    {{STEAL reviewer title="The reviewer prompt"}}
+
+    <h2>The test</h2>
+    <p>A small code change with four planted problems: a hand-off that says "all tests pass" when one fails, a test that can't fail, a requirement that isn't met, and a hand-off that claims more than the code does. The same model reviewed it {{N_RUNS}} times in each of three ways.</p>
+    {{GATES_TABLE}}
+    <p>Every version found the three real bugs; the plain prompt twice missed the overclaim. A capable model given the code often runs the tests on its own. What changed between versions is whether you could act on the review:</p>
+    <ul>
+      <li><strong>The right fix.</strong> The failing test expected the wrong number; the code was correct. Without the original request, two of three reviewers blamed the code and recommended rewriting it.</li>
+      <li><strong>Evidence.</strong> The gates prompt always quoted the test output, so you can see it ran.</li>
+      <li><strong>Blind spots.</strong> Only the gates prompt listed what it couldn't check. None of the other six reviews did.</li>
+    </ul>
+    <p>One prediction was wrong. {{GATES_PREDICTION}}</p>
+
+    <h2>Why it matters in practice</h2>
+    <p>In a workshop that logs every review, the misses that hurt were of this kind. Several hand-offs reported "typecheck passes"; a reviewer that ran the compiler got 14 errors, because the build tool skipped type checking. A benchmark's checks had never run, because optimized builds strip that kind of assertion. More in <a href="/caught/">what the second agent caught</a>.</p>
+
+    <h2 id="method">Method and limits</h2>
+    <ul>
+      <li>{{GATES_METHOD}}</li>
+      <li>Two rows, "right fix" and "couldn't check", were not in the scoring rules written beforehand; they were added after reading the reviews, because those differences stood out. The defect count and the test-output row follow the rules as written. The rules also asked for false alarms; the only ones were the wrong diagnoses counted under "right fix".</li>
+      <li>One small, planted fixture and {{N_RUNS}} runs per version. Real changes are bigger and messier; treat this as a demonstration, not a benchmark.</li>
+      <li>The fixture, answer key, scoring rules and every review are in the site's source repository, so you can rerun it.</li>
+    </ul>
+  </article>
+</main>
+{{FOOTER}}
+</body>
+</html>

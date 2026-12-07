@@ -95,3 +95,6 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Status: live. Verdict: pending.
 - S.D.G.: serves anyone who asks AI agents open questions, with a skill they can install today and an honest picture of what it does and doesn't change.
 - Feynman gap: the with/without comparison is one run per arm on one model, with the owner's global instructions in both arms; no evidence yet on other models or on a larger question set.
+- 2026-12-07 06:03 — commit: Record /sharpen/ release and the ungated-deploy error | knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/SESSION.md
+- 2026-12-07 06:56 — commit: Start /gates/: contract, four-defect fixture, answer key and scoring rules | data/gates-fixture/ANSWER_KEY.md,data/gates-fixture/HANDOFF.md,data/gates-fixture/REQUEST.md,data/gates-fixture/SCORING.md,data/gates-fixture/shop/__init__.py
+- 2026-12-07 07:16 — commit: Pre-register the summary-only arm and its prediction | data/gates-fixture/SCORING.md
