@@ -64,3 +64,27 @@ Daniel: "start the feynman gap post". Standard: `directives/write_auq_post.md`.
 - [x] /gaps/ loads with no console errors in dark mode.
 - [x] An independent agent reviews the built page against sources before release.
 - [x] Daniel approves before the page is linked from home and deployed.
+
+---
+
+# Task: "What should the agent have asked?" (/asked/) — started 2026-12-07
+
+Daniel: "start the what should the agent have asked post". Standard: `directives/write_auq_post.md`.
+
+## Spine (draft; turn pending data)
+- Question (sharpened): when the owner corrected an agent, could a question before building have prevented it — or only a draft the owner could see?
+- Tension: the site's own premise is that the agent should ask; does the record say so?
+- Evidence: owner correction events from session logs, double-coded by two independent readers with agreement reported; recorded questions and what they settled.
+- Turn / takeaway: pending data.
+
+## Acceptance Criteria
+- [ ] Feasibility: the mining pass finds ≥40 owner correction events with a source line each, or Daniel decides how to proceed.
+- [ ] `data/asked.json` has method, caveats and a source on every event.
+- [ ] Every event is classified by two independent readers, and agreement is reported on the page.
+- [ ] Dataset starts with `"status": "draft"`.
+- [ ] Coordinator spot-checks ≥8 events against sources.
+- [ ] Only verbatim source text appears inside quotation marks.
+- [ ] Prose numbers come from data markers.
+- [ ] /asked/ passes verify, and browser QA at 390/1440 in light and dark.
+- [ ] Independent review before release.
+- [ ] Daniel approves before linking and deploying.
