@@ -26,7 +26,7 @@ FONTS = ('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;
 
 HEADER = '''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap"><a class="brand" href="/" aria-label="Ask User Questions home"><span class="brand-mark" aria-hidden="true">?</span><span>askuserquestions</span></a>
-<nav aria-label="Main navigation"><a href="/sharpen/">Sharpen</a><a href="/caught/">Caught</a><a href="/gaps/">Gaps</a><a href="/#about">About</a></nav></header>'''
+<nav aria-label="Main navigation"><a href="/sharpen/">Sharpen</a><a href="/gates/">Review</a><a href="/caught/">Caught</a><a href="/gaps/">Gaps</a><a href="/#about">About</a></nav></header>'''
 
 FOOTER = '''<footer><div class="wrap"><span>askuserquestions.com · field notes from building with AI agents</span><span>Made by Daniel Bally · © 2026</span><a href="#top">Back to top ↑</a></div></footer>'''
 
