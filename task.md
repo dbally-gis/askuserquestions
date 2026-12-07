@@ -98,3 +98,13 @@ First post in the technique-first format (DECISIONS.md 2026-12-07). /asked/ paus
 - [x] Independent review run; findings fixed (artifact fidelity, light-form scope, limits, quotes).
 - [x] verify_site and browser QA at 390/1440, light and dark.
 - [x] Daniel approved ("publish sharpen").
+
+---
+
+# Task: reviewer that runs the gates (/gates/) — started 2026-12-07
+Daniel: "start the reviewer that runs the gates post". Standard: directives/write_auq_post.md. Memory note 2026-12-07: short, plain, no workshop jargon; the skill/finding is the unit.
+- [ ] Fixture with 4 planted defects and an answer key in data/gates-fixture/ (reproducible, stdlib only).
+- [ ] Same model, same inputs, plain prompt vs gates prompt, 3 runs each; outputs saved.
+- [ ] Each run scored against the answer key; scoring rules written down before reading outputs.
+- [ ] Page is short: the prompt, the test result, 2–3 lines of workshop proof, limits.
+- [ ] Independent review before release; Daniel approves before publishing.
