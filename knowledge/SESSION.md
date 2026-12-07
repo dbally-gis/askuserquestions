@@ -66,3 +66,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Local main has diverged from origin/main (draft gaps commits are local only). Rebase local main onto origin/main once the re-trace agent has finished writing data/feynman_gaps.json; expect 2b99025 to drop as already applied and 22b7d25 to need the same build_site.py resolution.
 - 2026-12-06 22:08 — commit: Re-trace /gaps/ data strictly (draft) | data/feynman_gaps.json
 - 2026-12-06 22:10 — commit: Rewrite /gaps/ on the strict re-trace (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,execution/build_site.py
+- 2026-12-06 22:16 — commit: Apply second /gaps/ review fixes (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,knowledge/SESSION.md
