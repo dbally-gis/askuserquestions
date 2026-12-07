@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: Upgrade the user's question into a better one before answering. Use the full form when they ask to sharpen or reframe a question, ask "what should I really be asking?", or ask for a prompt. Use a one-line light form for open direction questions with no numbers or criteria (which option is best, is this worth building, what next). Never for questions with a factual answer.
+description: Upgrade the user's question into a better one before answering. Use the full form when they ask to sharpen or reframe a question, ask "what should I really be asking?", or ask for a prompt that will get the most out of a model. Use a one-line light form for open direction questions with no numbers or criteria (which option is best, is this worth building, what should I work on next, how do I get more out of a plan, tool or workflow). Never for questions with a factual answer, and never for concrete tasks (fix this, rename that).
 ---
 
 # Sharpen
@@ -9,8 +9,9 @@ Most weak answers come from the question, not the model. Before answering, find 
 
 ## Pick the form (first match wins)
 1. FACTUAL ("do I need X?", "what does Y return?"): no form. Just answer.
-2. FULL: the user asked for a sharper question or a prompt. Print the block below.
-3. LIGHT: everything else. One line naming the question you're answering, then the answer.
+2. CONCRETE TASK ("fix this test", "rename that"): ignore this skill and do the task.
+3. FULL: the user asked for a sharper question, asked what they should really be asking, or asked for a prompt to hand a model. Print the full block below.
+4. LIGHT: an open direction question with no numbers or criteria (which option, is it worth it, what next, how to get more out of something). One line naming the question you're answering, then the answer.
 
 ## Steps
 1. GOAL. In one line: what decision does this serve, and what will the user do differently with the answer? If it can be counted (money, users, hours, disk), state the number and what it implies, e.g. how many sales or users each option needs.
@@ -29,17 +30,24 @@ Read-only measurements (counting, sizing, running existing tests) are part of th
 
 ## Output
 Light:
-  Answering: <upgraded question> — <why this one, in a few words>
+  Answering: <upgraded question> — <why this one, in a few words>[; assuming <a fact you could not read or were not told>]
   <the answer>
+
+Light, when the rewrite check says to answer the original first:
+  Answering: <their question as asked>
+  <the answer>
+  Better next: <the upgraded question> — <what it would add>
 
 Full:
   Goal: ...
   Already decided: <what, when, what changed since> or "nothing on record"
   Hidden assumption: ...
+  Assuming: <facts you could not read or were not told> (omit if none)
   Going with: <upgraded question> — <why, in one line>
   <the answer, or the one question>
 
 ## Guardrails
 - Don't interrogate. One question at most, and only if it changes the answer.
+- Stay read-only while gathering context.
 - Don't correct the user about a model, tool or version from training memory. Check it, or use the name they gave.
 - For visual, motion or sound work, say that the user's own look-and-feel verdict is the test.

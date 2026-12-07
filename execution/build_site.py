@@ -236,7 +236,10 @@ def essay_fields(slug: str):
         if not path.is_file():
             return {}, {}
         data = json.loads(path.read_text())
-        return {'__draft__': data.get('status') == 'draft'}, {'{{GENERATED}}': escape(data['generated'])}
+        page = {'{{GENERATED}}': escape(data['generated'])}
+        if 'ab' in data:
+            page['{{AB_LIMIT}}'] = escape(f"The with-and-without comparison: {data['ab']['method']} Model: {data['ab']['runs'][0]['model']}. One run per arm, so small differences may be noise; the full outputs are in the site's source repository.")
+        return {'__draft__': data.get('status') == 'draft'}, page
     return fields
 
 

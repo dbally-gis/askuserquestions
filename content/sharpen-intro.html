@@ -1,4 +1,30 @@
-<h2>Three before-and-afters</h2>
-<p><strong>A feeling becomes a measurement.</strong> <em>"what about all the media and temp files that the ai models make? I feel like hte longer I run a model, the more disk space goes away"</em>. The bolder rewrite is "where is the space actually going?", and the right answer is a table of folder sizes from the disk itself, with nothing deleted or moved. A list of cache folders to clear would have been the generic answer.</p>
-<p><strong>Asking for a prompt when the problem is the work.</strong> <em>"what's a prompt we can use to take full advantage of fable 5.2 vast capabilities to help polish, refine, and finalize our game?"</em> The hidden assumption is that a better prompt is the lever. The deeper question is what's falling short in the game right now, read from the project's own notes, with the player's verdict as the test for feel. The generic answer is a long prompt template.</p>
-<p><strong>"Optimize" hiding an undefined goal.</strong> <em>"v1 is already in the app store but I want optimize it before wider release. What can I ask so that it's more likely to succeed?"</em> The assumption is that "succeed" has an agreed meaning. Sharpened, success becomes a monthly revenue number, worked back to how many sales and installs it takes, and then a count from the code of what's free and what's paid. The generic answer is a list of App Store tips.</p>
+<h2>Same model, same question, with and without</h2>
+<p>To see what the skill actually changes, four fresh questions went to the same model twice: once plain, once with the skill above added to its instructions. One run each, with nothing else changed. Excerpts are verbatim.</p>
+
+<div class="ab">
+  <p class="ab-q">"how do I make my agent's code reviews better?"</p>
+  <div class="ab-col"><span class="ab-tag">Without</span><blockquote>"Give it a checklist, not a vibe." … "Feed it the right context." … "Make it rank, not list."</blockquote></div>
+  <div class="ab-col"><span class="ab-tag on">With</span><blockquote>"Answering: where's the biggest gap between your agent's reviews and a senior reviewer's — missing context, or missing judgment?" … "Make it run things." … "Pick 10 merged PRs where you know the real issues (from follow-up fixes or incidents). Run your reviewer on them."</blockquote></div>
+</div>
+<p>Both answers are good. The second one names the question it chose to answer, so you can see and reject the reframe, and it ends with a way to measure the reviewer instead of a list of tips. That's the bolder step doing its job.</p>
+
+<div class="ab">
+  <p class="ab-q">"should I use a vector database for my RAG app?"</p>
+  <div class="ab-col"><span class="ab-tag">Without</span><blockquote>"For most RAG apps, yes — but it's not automatic."</blockquote></div>
+  <div class="ab-col"><span class="ab-tag on">With</span><blockquote>"Answering: at what scale does a dedicated vector DB start paying off over pgvector or an in-memory index?" … "The decision that actually matters for most RAG apps isn't the vector store — it's chunking strategy, retrieval quality (hybrid BM25 + vector, reranking), and eval."</blockquote></div>
+</div>
+<p>Here the yes/no question became a scale question, and the deeper rewrite moved attention to the decision that matters more.</p>
+
+<div class="ab">
+  <p class="ab-q">"is it worth adding dark mode to my app?"</p>
+  <div class="ab-col"><span class="ab-tag">Without</span><blockquote>"Quick gut check: are users actually asking for it, or is it on your list because it feels like a polish item?"</blockquote></div>
+  <div class="ab-col"><span class="ab-tag on">With</span><blockquote>"Quick gut-check before you decide: what would you not ship this week if you did dark mode instead?"</blockquote></div>
+</div>
+<p>A small difference. Both reach a similar verdict; the skill frames it as an opportunity cost. Not every question has much to sharpen.</p>
+
+<div class="ab">
+  <p class="ab-q">"what port does Postgres use by default?"</p>
+  <div class="ab-col"><span class="ab-tag">Without</span><blockquote>"5432."</blockquote></div>
+  <div class="ab-col"><span class="ab-tag on">With</span><blockquote>"5432."</blockquote></div>
+</div>
+<p>Identical, which is the point: a factual question gets a plain answer and no ceremony. The skill doesn't make a capable model smarter. It makes the model's choice of question visible, pushes it toward measuring things, and stays out of the way on facts.</p>
