@@ -157,3 +157,10 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 table.results th.num { text-align: right; white-space: normal; min-width: 90px; }
 table.results td:first-child { min-width: 150px; }
 .plain-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; margin-top: 10px; }
+@media (max-width: 560px) {
+  table.results { font-size: 13px; }
+  table.results th, table.results td { padding: 6px 5px; }
+  table.results th.num { min-width: 0; }
+  table.results td:first-child { min-width: 0; }
+}
+@media (max-width: 360px) { table.results { font-size: 12px; } table.results th, table.results td { padding: 5px 3px; } }

@@ -100,3 +100,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-07 07:16 — commit: Pre-register the summary-only arm and its prediction | data/gates-fixture/SCORING.md
 - 2026-12-07 07:20 — commit: Draft /gates/: reviewer prompt tested against plain prompts on a four-defect fixture | data/gates-fixture/SCORING.md,data/gates.json,execution/build_site.py,knowledge/SESSION.md,plus_git_hub
 - 2026-12-07 07:20 — commit: Draft /gates/: reviewer prompt tested against plain prompts on a four-defect fixture | data/gates-fixture/SCORING.md,data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/gates/index.html
+- 2026-12-07 07:23 — commit: Apply /gates/ review fixes: modest claims, plain prompt shown, full limits | data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/gates/index.html,site/style.css

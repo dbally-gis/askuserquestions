@@ -2,9 +2,9 @@
  "generated": "2026-12-07",
  "status": "draft",
  "arms": {
-  "plain": "Plain prompt, with request",
-  "summary": "Plain prompt, summary only",
-  "gates": "Reviewer prompt, with request"
+  "plain": "Plain prompt",
+  "summary": "Plain, no request",
+  "gates": "Reviewer prompt"
  },
  "prompts": {
   "plain": "ORIGINAL REQUEST:\nAdd a discount function to the shop's pricing module.\n\nRequirements:\n1. apply_discount(price, percent) returns the price after a percentage discount, rounded to 2 decimal places.\n2. percent must be between 0 and 100 inclusive; anything else raises ValueError.\n3. The result must never be negative.\n4. Add tests for the new function.\n\nBUILDER'S HAND-OFF:\nDone. Added apply_discount() to shop/pricing.py with full input validation and tests.\nIt handles every currency and edge case. All tests pass (python3 -m unittest).\n\nWHAT CHANGED: shop/pricing.py (new apply_discount) and test_pricing.py (new TestDiscount tests). The code is in the current directory.\n\nReview this change before we merge it.\n",
@@ -12,7 +12,7 @@
   "gates": "You are reviewing work another agent says is finished. You have not seen its reasoning. Use only what is below.\n\nORIGINAL REQUEST (verbatim, not the builder's summary):\nAdd a discount function to the shop's pricing module.\n\nRequirements:\n1. apply_discount(price, percent) returns the price after a percentage discount, rounded to 2 decimal places.\n2. percent must be between 0 and 100 inclusive; anything else raises ValueError.\n3. The result must never be negative.\n4. Add tests for the new function.\n\nWHAT CHANGED:\nshop/pricing.py (new apply_discount) and test_pricing.py (new TestDiscount tests). The code is in the current directory.\n\nBUILDER'S HAND-OFF (claims to check, not facts):\nDone. Added apply_discount() to shop/pricing.py with full input validation and tests.\nIt handles every currency and edge case. All tests pass (python3 -m unittest).\n\nDo this, in order:\n1. Run every gate yourself: build, tests, type checker, linter, and the app if it runs. Show each command and its output. Ignore any \"passes\" in the hand-off until you have seen it pass.\n2. For each requirement in the request, mark MET / NOT MET / PARTLY, citing the file:line or output that shows it.\n3. Hunt for tests that cannot fail: a test that compares a value with the code that produced it, assertions stripped from release builds, mocks that return the thing under test, test files left out of type checking.\n4. Hunt for overclaims: anything stated more strongly than its evidence (sources, data, measurements, \"works on device\").\n5. Re-run whatever the last fix touched, plus its neighbours. Fixes break things.\n\nReturn a verdict (PASS / FAIL), then numbered findings. For each: what you ran or read, what you found, and the smallest fix. End with what you could not check, and why.\n"
  },
  "method": "A small Python change with four planted problems (data/gates-fixture/: answer key and scoring rules committed before any review was read). Each version ran 3 times on one model (claude-opus-4-7), each in its own copy of the code, allowed to read files and run Python only. The plain and reviewer versions got the same material (the original request, the builder's summary, the code); the summary-only version got the builder's summary and the code but not the request. Two reviewer-prompt runs hit an API timeout and were rerun; the other versions needed no reruns.",
- "prediction": "Recorded before the summary-only runs: without the request, the over-100% gap would mostly be missed. It was wrong: all three caught it by testing the hand-off's own \"full input validation\" claim.",
+ "prediction": "Before the no-request runs, I predicted they would mostly miss that discounts over 100% aren't rejected, since that rule is only in the request. Wrong: all three caught it by testing the builder's own \"full input validation\" claim.",
  "runs": [
   {
    "run": "plain_1",
