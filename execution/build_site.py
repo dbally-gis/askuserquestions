@@ -46,6 +46,11 @@ def head(title: str, description: str, path: str) -> str:
 HEAD_RE = re.compile(r'\{\{HEAD title="([^"]*)" description="([^"]*)" path="([^"]*)"\}\}')
 
 
+def public_project(name: str) -> str:
+    """Workshop rule (2026-11-21): no Globe & Atlas cross-links, so G&A projects are not named."""
+    return 'a publishing project' if name.startswith(('ga-', 'GA-', 'globe-and-atlas')) else name
+
+
 def bar_rows(rows: list[dict], unit: str) -> str:
     """Single-series horizontal bars: rows need id, label, definition, count."""
     top = max((r['count'] for r in rows), default=0) or 1
@@ -80,7 +85,7 @@ def ledger_item(category: str, meta: list[str], text: str) -> str:
 
 def common_fields(data: dict) -> dict[str, str]:
     return {
-        '{{NOTABLE}}': ''.join(f'<li>{escape(n["text"])} <span class="mono">({escape(n["source"].split("/")[0])})</span></li>' for n in data['notable'][:5]),
+        '{{NOTABLE}}': ''.join(f'<li>{escape(n["text"])} <span class="mono">({escape(public_project(n["source"].split("/")[0]))})</span></li>' for n in data['notable'][:5]),
         '{{METHOD}}': escape(data['method']),
         '{{CAVEATS}}': ''.join(f'<li>{escape(c)}</li>' for c in data['caveats']),
         '{{GENERATED}}': escape(data['generated']),
@@ -99,7 +104,7 @@ def caught_fields() -> tuple[dict[str, str], dict[str, str]]:
     cats = sorted(data['categories'], key=lambda c: -c['count'])
     labels = {c['id']: c['label'] for c in cats}
     t = data['totals']
-    items = [ledger_item(f['category'], [e.get('date') or 'undated', e['project'], f'{e.get("builder", "unknown")} built',
+    items = [ledger_item(f['category'], [e.get('date') or 'undated', public_project(e['project']), f'{e.get("builder", "unknown")} built',
                                          f'{e.get("reviewer", "unknown")} reviewed', labels.get(f['category'], f['category'])], f['text'])
              for e in data['events'] for f in e.get('findings', [])]
     summary = escape(data.get('summary') or f'{t["review_events"]:,} independent reviews across {t["projects"]} agent-built projects: what they found that the builder had missed.', quote=True)
@@ -129,9 +134,10 @@ def gaps_fields() -> tuple[dict[str, str], dict[str, str]]:
     }
     outs = [{'id': k, 'label': v[0], 'definition': v[1], 'count': o.get(k, 0)} for k, v in outcome_defs.items()]
     traced = [g for g in data['gaps'] if g.get('traced')]
+    answered = [g for g in traced if g['outcome'] in ('closed_verified', 'became_problem')]
     olabel = {r['id']: r['label'] for r in outs}
-    items = [ledger_item(g['outcome'], [g.get('date') or 'undated', g['project'], labels.get(g['category'], g['category']), olabel.get(g['outcome'], g['outcome']),
-                                        f'after {g["days_to_outcome"]} days' if g.get('days_to_outcome') is not None else ''],
+    items = [ledger_item(g['outcome'], [g.get('date') or 'undated', public_project(g['project']), labels.get(g['category'], g['category']), olabel.get(g['outcome'], g['outcome']),
+                                        (f'after {g["days_to_outcome"]} day' + ('' if g['days_to_outcome'] == 1 else 's')) if g.get('days_to_outcome') is not None else ''],
                          g['text'] + (f' → {g["outcome_note"]}' if g.get('outcome_note') else '')) for g in traced]
     by_cat = data.get('outcomes_by_category', {})
     keys = [r['id'] for r in outs]
@@ -143,16 +149,25 @@ def gaps_fields() -> tuple[dict[str, str], dict[str, str]]:
     summary = escape(data.get('summary') or f'{t["unique_gaps"]:,} things agents said they had not checked, across {t["projects"]} projects, and what happened to them.', quote=True)
     page = {
         '{{STATS}}': stat_tiles([('unverified items named', t['unique_gaps']), ('projects', t['projects']),
-                                 ('traced to see what happened', n_tr), ('of traced gaps: no later word', pct(o.get('still_open', 0), n_tr))]),
+                                 ('traced to see what happened', n_tr), ('est. share of all gaps with no later word', f'{data["weighted_estimate"]["still_open"]}%')]),
         '{{BARS}}': bar_rows(cats, 'gaps'), '{{CATEGORY_TABLE}}': def_table(cats, 'Category', 'gaps'),
         '{{OUTCOME_BARS}}': bar_rows(outs, 'traced gaps'), '{{OUTCOME_TABLE}}': def_table(outs, 'Outcome', 'traced gaps'),
         '{{CROSS_TABLE}}': cross, '{{LEDGER}}': ''.join(items), '{{FILTERS}}': filter_buttons(outs), **common_fields(data),
         '{{N_UNIQUE}}': f'{t["unique_gaps"]:,}', '{{N_RAW}}': f'{t["gap_lines_raw"]:,}', '{{N_PROJECTS}}': str(t['projects']),
         '{{N_VACUOUS}}': f'{t["vacuous"]:,}', '{{N_TRACED}}': f'{n_tr:,}',
+        '{{I_CLOSED}}': str(t.get('incidents', {}).get('closed_verified', '')), '{{I_PROBLEM}}': str(t.get('incidents', {}).get('became_problem', '')),
+        '{{N_ELIGIBLE}}': f'{t.get("eligible", "")}',
+        '{{N_ANSWERED}}': str(len(answered)), '{{N_ANSWERED_2D}}': str(sum(1 for g in answered if (g.get('days_to_outcome') or 0) <= 2)),
+        '{{MAX_DAYS}}': str(max((g.get('days_to_outcome') or 0) for g in answered) if answered else 0),
+        **{f'{{{{W_{k.upper()}}}}}': f'{data["weighted_estimate"][k]}%' for k in keys},
+        **{f'{{{{CAT_{c["id"].upper()}}}}}': f'{c["count"]:,}' for c in cats},
+        **{f'{{{{CATPCT_{c["id"].upper()}}}}}': pct(c['count'], t['unique_gaps']) for c in cats},
+        **{f'{{{{S_{c.upper()}_{k.upper()}}}}}': str(v.get(k, 0)) for c, v in by_cat.items() for k in keys},
+        **{f'{{{{S_{c.upper()}_N}}}}': str(sum(v.values())) for c, v in by_cat.items()},
         **{f'{{{{N_{k.upper()}}}}}': f'{o.get(k, 0):,}' for k in keys},
         **{f'{{{{PCT_{k.upper()}}}}}': pct(o.get(k, 0), n_tr) for k in keys},
     }
-    return {'{{GAPS_SUMMARY}}': summary}, page
+    return {'{{GAPS_SUMMARY}}': summary, '__draft__': data.get('status') == 'draft'}, page
 
 
 PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields)}
@@ -166,7 +181,10 @@ def build() -> None:
     page_fields: dict[str, tuple[str, dict[str, str]]] = {}
     for rel, (slug, fn) in PAGES.items():
         g, f = fn()
-        if not f:  # no dataset yet: leave the page out rather than ship empty markers
+        if f and g.get('__draft__') and os.environ.get('AUQ_DRAFTS') != '1':
+            f = {}  # draft: only built with AUQ_DRAFTS=1, so a deploy can't publish it
+        g.pop('__draft__', None)
+        if not f:  # no dataset yet (or a draft): leave the page out rather than ship empty markers
             shutil.rmtree(DIST / Path(rel).parent, ignore_errors=True)
             continue
         global_fields.update(g)

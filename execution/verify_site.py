@@ -16,6 +16,7 @@ PRIVATE_PATTERNS = {
     'email address': re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+'),
     'absolute local path': re.compile(r'/(Users|Volumes|private/tmp)/'),
     'secret-like token': re.compile(r'\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b'),
+    'Globe & Atlas project name (no cross-links rule)': re.compile(r'\b(ga-[a-z]+-[a-z-]+|GA-H3-SEMANTIC-CANVAS|globe-and-atlas)\b'),
 }
 FORBIDDEN_NAMES = {'.env', 'AGENTS.md', 'CLAUDE.md', 'SESSION.md', 'task.md'}
 
