@@ -64,3 +64,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 ### 2026-12-06 - /caught/ G&A relabel deployed
 - Daniel: "redeploy caught with the fix now". Released from a worktree branched off origin/main with only the build/verify commits cherry-picked (no gaps data or prose), pushed as origin/main a89df07, Render Manual Deploy (Orca restarted; new Render tab, session still signed in). Live: deployment.json a89df07; /caught/ 0 G&A names, 5 "a publishing project"; /gaps/ 404; 390/1440 clean.
 - Local main has diverged from origin/main (draft gaps commits are local only). Rebase local main onto origin/main once the re-trace agent has finished writing data/feynman_gaps.json; expect 2b99025 to drop as already applied and 22b7d25 to need the same build_site.py resolution.
+- 2026-12-06 22:08 — commit: Re-trace /gaps/ data strictly (draft) | data/feynman_gaps.json
