@@ -17,7 +17,7 @@ Verdict: pending
 - 2026-12-06: Daniel chose public. Repo https://github.com/dbally-gis/askuserquestions (main). Render static site srv-dcb0fh3rjlhs73bi2v5g in workspace globe-and-atlas, Ungrouped (like ZPL), created from the public repo URL (no GitHub app); build `python3 execution/build_site.py && python3 execution/verify_site.py`, publish `dist`. First deploy dep-dcb0fhbrjlhs73bi2vug live: https://askuserquestions.onrender.com, deployment.json source_commit 550fe14. Auto-deploy state not confirmed; render.yaml headers are NOT applied (manual service, not a Blueprint) — add via the Headers page.
 - Blocker: Render Settings > Custom Domains panel stays "Loading..." in Orca's browser (ZPL's too); one 429 seen earlier. Domains not yet added.
 - Current public DNS (Namecheap BasicDNS): A @ 192.64.119.22 (parking), www → parkingpage.namecheap.com; MX eforward1-5.registrar-servers.com + TXT SPF include:spf.efwd.registrar-servers.com (Namecheap email forwarding) — KEEP MX/TXT when replacing the parking records.
-- Open: add askuserquestions.com + www in Render; Namecheap A @ 216.24.57.1, CNAME www askuserquestions.onrender.com (confirm the targets Render shows); verify TLS and live pages.
+- (superseded below) Open was: add askuserquestions.com + www in Render; Namecheap A @ 216.24.57.1, CNAME www askuserquestions.onrender.com (confirm the targets Render shows); verify TLS and live pages.
 
 ## Checkpoint Log
 
@@ -39,3 +39,15 @@ Verdict: pending — awaiting Daniel’s reaction.
 S.D.G.: Gives readers a permanent address for the workshop’s agent-craft notes.
 Feynman gap: Verify apex TLS on the homepage and flagship page once Render issues the certificate.
 - 2026-12-06 19:52 — commit: Add the AUQ post standard directive | directives/write_auq_post.md,knowledge/INDEX.md
+- 2026-12-06 20:24 — commit: Apply independent review fixes to /caught/ | content/caught-analysis.html,content/caught-intro.html,data/verifier_findings.json,knowledge/SESSION.md,task.md
+
+### 2026-12-06 - Live on askuserquestions.com
+- Daniel added both domains in Render (Chrome) and set Namecheap A @ 216.24.57.1 + CNAME www askuserquestions.onrender.com; MX/SPF email forwarding kept. TLS valid; www 301 → root.
+- Independent review of /caught/: FAIL on wording (all numbers correct). Fixed: removed 10 REFLECTIONS events the method excluded; 3 mismatched + 3 borderline rows corrected; sample mismatch rate (3/28, 11%) disclosed in caveats; prose no longer claims reviewers saw only the request, no contradictory advice, "mostly"/"several", heading "What the checks did not catch". Not re-reviewed independently after fixes; checked by build/verify, stale-number scan and browser QA. wrecko 2026-11-16 verdict flag left as is (ambiguous which round).
+- New totals: 1,655 reviews, 444 FAIL / 128 PARTIAL / 1,083 PASS, 1,223 findings, 95 projects.
+- Deployed dbaa444 via Manual Deploy (Render does not auto-deploy this service). Headers added on Render's Headers page (render.yaml is not read for non-Blueprint services): X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin; both verified live.
+- Live check 390/1440: /, /caught/ 200, overflow 0, no console errors; custom 404 served.
+- Directive: directives/write_auq_post.md (12-point post standard).
+- Status: live. Verdict: pending.
+- S.D.G.: serves people building with AI agents, with counted evidence of what a second agent catches and what only the owner catches.
+- Feynman gap: the dataset is agent-written self-reports; a 28-row sample showed ~11% mismatches, so category counts are approximate; post-fix wording was not independently re-reviewed.
