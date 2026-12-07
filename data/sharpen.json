@@ -1,6 +1,5 @@
 {
  "generated": "2026-12-07",
- "status": "draft",
  "ab": {
   "method": "Each question was run once with and once without the skill appended to the system prompt (claude -p --append-system-prompt), same model, from an empty folder with all tools disabled, on 2026-12-07. Both arms carried the same user-level instructions.",
   "runs": [

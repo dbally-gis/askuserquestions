@@ -88,3 +88,13 @@ Daniel: "start the what should the agent have asked post". Standard: `directives
 - [ ] /asked/ passes verify, and browser QA at 390/1440 in light and dark.
 - [ ] Independent review before release.
 - [ ] Daniel approves before linking and deploying.
+
+---
+
+# Task: "What should you really be asking?" (/sharpen/) — published 2026-12-07
+First post in the technique-first format (DECISIONS.md 2026-12-07). /asked/ paused (no data; page left out of builds).
+- [x] Technique first, copyable skill near the top.
+- [x] Real before/after: 4 fresh questions, same model, with and without (data/sharpen.json), excerpts verified verbatim.
+- [x] Independent review run; findings fixed (artifact fidelity, light-form scope, limits, quotes).
+- [x] verify_site and browser QA at 390/1440, light and dark.
+- [x] Daniel approved ("publish sharpen").
