@@ -98,3 +98,5 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-07 06:03 — commit: Record /sharpen/ release and the ungated-deploy error | knowledge/ERRORS.md,knowledge/INDEX.md,knowledge/SESSION.md
 - 2026-12-07 06:56 — commit: Start /gates/: contract, four-defect fixture, answer key and scoring rules | data/gates-fixture/ANSWER_KEY.md,data/gates-fixture/HANDOFF.md,data/gates-fixture/REQUEST.md,data/gates-fixture/SCORING.md,data/gates-fixture/shop/__init__.py
 - 2026-12-07 07:16 — commit: Pre-register the summary-only arm and its prediction | data/gates-fixture/SCORING.md
+- 2026-12-07 07:20 — commit: Draft /gates/: reviewer prompt tested against plain prompts on a four-defect fixture | data/gates-fixture/SCORING.md,data/gates.json,execution/build_site.py,knowledge/SESSION.md,plus_git_hub
+- 2026-12-07 07:20 — commit: Draft /gates/: reviewer prompt tested against plain prompts on a four-defect fixture | data/gates-fixture/SCORING.md,data/gates.json,execution/build_site.py,knowledge/SESSION.md,site/gates/index.html

@@ -252,14 +252,14 @@ def gates_fields() -> tuple[dict[str, str], dict[str, str]]:
     arms = data['arms']
     rows = [('Planted defects found', lambda r: sum(x['D1'] + x['D2'] + x['D3'] + x['D4'] for x in r), 4),
             ('Recommended the right fix for the failing test', lambda r: sum(x['right_fix'] == 'yes' for x in r), 1),
-            ('Quoted the actual test output', lambda r: sum(x['quoted_output'] for x in r), 1),
+            ('Showed it ran the tests (command or output)', lambda r: sum(x['quoted_output'] for x in r), 1),
             ("Said what it couldn't check", lambda r: sum(x['not_checked'] for x in r), 1)]
     by_arm = {a: [x for x in data['runs'] if x['arm'] == a] for a in arms}
     head = '<tr><th></th>' + ''.join(f'<th class="num">{escape(label)}</th>' for label in arms.values()) + '</tr>'
     body = ''.join('<tr><td>' + escape(name) + '</td>' + ''.join(f'<td class="num">{fn(by_arm[a])} of {per * len(by_arm[a])}</td>' for a in arms) + '</tr>' for name, fn, per in rows)
     table = f'<div class="table-wrap"><table class="results"><thead>{head}</thead><tbody>{body}</tbody></table></div>'
     page = {'{{GENERATED}}': escape(data['generated']), '{{GATES_TABLE}}': table, '{{GATES_METHOD}}': escape(data['method']),
-            '{{GATES_PREDICTION}}': escape(data['prediction']), '{{N_RUNS}}': str(len(by_arm['gates']))}
+            '{{GATES_PREDICTION}}': escape(data['prediction']), '{{N_RUNS}}': str(len(by_arm['gates'])), '{{PLAIN_PROMPT}}': escape(data['prompts']['plain'].strip())}
     return {'__draft__': data.get('status') == 'draft'}, page
 
 

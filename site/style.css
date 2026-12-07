@@ -156,3 +156,4 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 .table-wrap { overflow-x: auto; margin: 18px 0; }
 table.results th.num { text-align: right; white-space: normal; min-width: 90px; }
 table.results td:first-child { min-width: 150px; }
+.plain-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; margin-top: 10px; }
