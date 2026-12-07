@@ -51,3 +51,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Status: live. Verdict: pending.
 - S.D.G.: serves people building with AI agents, with counted evidence of what a second agent catches and what only the owner catches.
 - Feynman gap: the dataset is agent-written self-reports; a 28-row sample showed ~11% mismatches, so category counts are approximate; post-fix wording was not independently re-reviewed.
+- 2026-12-06 21:15 — commit: Prepare /gaps/: per-page build fields, shared chart script, gaps dataset checks | execution/build_site.py,execution/verify_site.py,site/caught/index.html,site/gaps/index.html,site/src/caught.js
