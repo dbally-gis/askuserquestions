@@ -86,3 +86,12 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-07 05:51 — commit: Keep /sharpen/ quotes verbatim | content/sharpen-analysis.html,knowledge/SESSION.md
 - 2026-12-07 05:55 — commit: Rebuild /sharpen/ on real with/without runs; apply review fixes | content/sharpen-analysis.html,content/sharpen-intro.html,content/steal/sharpen.md,data/sharpen.json,execution/build_site.py
 - 2026-12-07 05:57 — commit: Publish /sharpen/: home option 1, nav link, technique-first home intro | data/sharpen.json,execution/build_site.py,knowledge/SESSION.md,site/index.html,task.md
+- 2026-12-07 06:00 — commit: Fix 31px phone overflow from the four-link header nav | knowledge/SESSION.md,site/style.css
+
+### 2026-12-07 - /sharpen/ published (first technique-first post)
+- Daniel: "publish sharpen". Home: sharpen is option 1 (recommended), caught 2, gaps 3; home lede rewritten for the technique-first direction; nav gains "Sharpen". Live 5a461be after a same-day overflow fix (see ERRORS.md 2026-12-07).
+- Evidence: independent review FAIL (before/afters were must lines, not outputs) → replaced by real with/without runs: 4 fresh questions, claude-opus-4-7, one run per arm (data/sharpen.json; 13 excerpts verified verbatim). Artifact fixed per review and trial-run by the reviewer. Rebuilt section not independently re-reviewed.
+- Also live: "Steal this" boxes on /caught/ (reviewer prompt) and /gaps/ (close-out block). /asked/ paused.
+- Status: live. Verdict: pending.
+- S.D.G.: serves anyone who asks AI agents open questions, with a skill they can install today and an honest picture of what it does and doesn't change.
+- Feynman gap: the with/without comparison is one run per arm on one model, with the owner's global instructions in both arms; no evidence yet on other models or on a larger question set.
