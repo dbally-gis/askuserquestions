@@ -56,3 +56,7 @@ Each item is pass/fail.
 - Give the compared versions identical inputs and vary one thing at a time. Adding a no-request version separated "what the reviewer is given" from "how it is asked".
 - Commit scoring rules and any prediction before reading outputs, and disclose every row added afterwards. A wrong prediction stays on the page.
 - Run QA as its own step and read its exit status before pushing (ERRORS.md 2026-12-07).
+
+### 2026-12-07 - Search test before drafting
+- Search the post's one-sentence claim first. If the top results already say it, cut it or keep only the part they don't. Sharpen and most of /gates/ failed this after shipping; /gates/ was cut to the one surviving tip.
+- Write in first person, short. No bold-lead triple bullets; limits in one line, not a section longer than the finding.

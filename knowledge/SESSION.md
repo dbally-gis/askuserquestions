@@ -113,3 +113,12 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Status: live. Verdict: pending.
 - S.D.G.: serves people using AI code reviewers, with a prompt they can paste and a plain account of what it changes: the fix and the blind spots, not the bug count.
 - Feynman gap: one small fixture built to the prompt's own checklist, one model, three runs per version; whether the prompt helps on real, unseen changes is untested.
+- 2026-12-07 07:41 — commit: Record /gates/ release and testing learnings | directives/write_auq_post.md,knowledge/SESSION.md
+- 2026-12-07 13:57 — commit: Cut /gates/ to one tip: ask the reviewer what it didn't check; pull Sharpen from home and nav | content/steal/couldnt-check.md,execution/build_site.py,site/gates/index.html,site/index.html
+
+### 2026-12-07 - Cut /gates/ to one tip; Sharpen off home
+- Daniel: posts still read as AI-written; asked how to know they add 10%. Search test: sharpen (question refinement / Rephrase-and-Respond / meta-prompting) and most of the review prompt (spec + separate agent + run tests; "agents lie about tests") are standard advice. Only "make the reviewer list what it couldn't check" (0/6 plain vs 3/3 asked) and the two fake-green mechanisms survived.
+- Shipped 1619b8a: /gates/ is a ~150-word first-person tip with a one-line Steal box; home option 1; Sharpen removed from home and nav (page still live by URL). Live QA 30/30 clean.
+- Rule going forward: run the search test (is the claim already in the top results?) before drafting a post.
+S.D.G.: gives readers one line they can add to any AI review prompt today, with the two concrete ways "tests pass" lies.
+Feynman gap: the 0/6 vs 3/3 comes from one self-built test; whether real reviewers' "couldn't check" lists catch real misses is untested.
