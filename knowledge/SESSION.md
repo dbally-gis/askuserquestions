@@ -67,3 +67,4 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - 2026-12-06 22:08 — commit: Re-trace /gaps/ data strictly (draft) | data/feynman_gaps.json
 - 2026-12-06 22:10 — commit: Rewrite /gaps/ on the strict re-trace (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,execution/build_site.py
 - 2026-12-06 22:16 — commit: Apply second /gaps/ review fixes (draft) | content/gaps-analysis.html,content/gaps-intro.html,data/feynman_gaps.json,knowledge/SESSION.md
+- 2026-12-07 05:22 — commit: Record decision: G&A-org project names may appear as plain text | AGENTS.md,knowledge/DECISIONS.md,knowledge/SESSION.md

@@ -52,15 +52,15 @@ Daniel: "start the feynman gap post". Standard: `directives/write_auq_post.md`.
 - Takeaway: pending — one practice about gap lines.
 
 ## Acceptance Criteria
-- [ ] `data/feynman_gaps.json` exists with method, caveats and a source on every gap.
-- [ ] `verify_site.py` dataset checks pass for the gaps file.
-- [ ] Coordinator spot-checks ≥5 traced outcomes against their sources.
-- [ ] Coordinator privacy scan of the gaps dataset finds no emails, paths, URLs or private names.
-- [ ] The one-sentence finding passes the directive's "new" test.
-- [ ] Prose numbers come from data markers, not hand-typed figures.
-- [ ] /gaps/ has no horizontal overflow at 390 px.
-- [ ] /gaps/ has no horizontal overflow at 1440 px.
-- [ ] /gaps/ loads with no console errors in light mode.
-- [ ] /gaps/ loads with no console errors in dark mode.
-- [ ] An independent agent reviews the built page against sources before release.
-- [ ] Daniel approves before the page is linked from home and deployed.
+- [x] `data/feynman_gaps.json` exists with method, caveats and a source on every gap.
+- [x] `verify_site.py` dataset checks pass for the gaps file.
+- [x] Coordinator spot-checks ≥5 traced outcomes against their sources.
+- [x] Coordinator privacy scan of the gaps dataset finds no emails, paths, URLs or private names.
+- [x] The one-sentence finding passes the directive's "new" test.
+- [x] Prose numbers come from data markers, not hand-typed figures.
+- [x] /gaps/ has no horizontal overflow at 390 px.
+- [x] /gaps/ has no horizontal overflow at 1440 px.
+- [x] /gaps/ loads with no console errors in light mode.
+- [x] /gaps/ loads with no console errors in dark mode.
+- [x] An independent agent reviews the built page against sources before release.
+- [x] Daniel approves before the page is linked from home and deployed.
