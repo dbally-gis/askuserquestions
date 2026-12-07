@@ -229,7 +229,19 @@ def asked_fields() -> tuple[dict[str, str], dict[str, str]]:
     return {'{{ASKED_SUMMARY}}': summary, '__draft__': data.get('status') == 'draft'}, page
 
 
-PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields), 'asked/index.html': ('asked', asked_fields)}
+def essay_fields(slug: str):
+    """Fields for a prose-and-artifact post: data/<slug>.json carries only status and date."""
+    def fields() -> tuple[dict[str, str], dict[str, str]]:
+        path = ROOT / f'data/{slug}.json'
+        if not path.is_file():
+            return {}, {}
+        data = json.loads(path.read_text())
+        return {'__draft__': data.get('status') == 'draft'}, {'{{GENERATED}}': escape(data['generated'])}
+    return fields
+
+
+PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields), 'asked/index.html': ('asked', asked_fields),
+         'sharpen/index.html': ('sharpen', essay_fields('sharpen'))}
 
 
 def build() -> None:

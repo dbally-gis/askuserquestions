@@ -1,0 +1,9 @@
+<h2>What testing it taught</h2>
+<p>The skill was tested on six real questions, each quoted as typed and each with three to six pass/fail "must" lines: four open-ended ones (a direction choice, an "optimize", a request for a prompt, a vague worry), one factual question it should leave alone, and one review request it must not turn into something else. Over a day of fixes, a judged run of all six went from <strong>15 of 21</strong> lines to <strong>16 of 21</strong>. The score matters less than what the failures exposed. Each one became a rule in the skill above:</p>
+<ul>
+  <li><strong>It switched on for a factual question.</strong> It loaded on "do I need an LLC?", which needs a straight answer, not a reframe. The description now excludes factual questions, and the first rule says: just answer.</li>
+  <li><strong>The rewrite drifted.</strong> Asked whether the skill itself was as good as it could be, it swapped in "does it pass its tests?", ran them, and reported scores instead of reviewing the text. The rewrite check came from this: would you recognise the upgraded question as your own?</li>
+  <li><strong>It answered from stale notes.</strong> The same direction question had been asked three times in three days, and one answer argued against the current plan because the newest decision wasn't in the file it read. Another time, two runs read the same notes and led with different records. Hence: look for a recorded decision first, and the newest dated entry wins.</li>
+  <li><strong>It "corrected" the user from training memory.</strong> It told the person that a model they were using didn't exist. Now it checks, or uses the name it was given.</li>
+</ul>
+<div class="callout"><p><strong>The one thing to take:</strong> before asking for a better answer, ask the agent for a better question. Make it say what decision the answer serves, and what's already been decided, before it writes a word of advice.</p></div>

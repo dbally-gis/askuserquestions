@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD title="What should you really be asking? — Ask User Questions" description="A skill that makes an AI agent improve your question before it answers, the six real questions it had to pass, and the guardrails testing it produced." path="/sharpen/"}}
+<script src="/src/post.js" defer></script>
+</head>
+<body id="top">
+{{HEADER}}
+<main id="main" class="wrap">
+  <article class="article">
+    <div class="dialog hero">
+      <span class="chip">Sharpen</span>
+      <h1 class="question">What should you <em>really</em> be asking?</h1>
+      <p class="lede">An agent's answer can only be as good as the question it's given. This skill makes the agent improve your question before it answers. It takes one line most of the time, and it ships with the six real questions it had to pass.</p>
+      <p class="byline mono">Technique · tested on real questions · {{GENERATED}}</p>
+    </div>
+
+    <p>Before answering, the agent does six quick things. It states the <strong>goal</strong>: what decision the answer serves, as a number if it can be counted. It checks whether the question was <strong>already decided</strong> somewhere in your notes. It names the <strong>hidden assumption</strong> most likely to send the answer the wrong way. It tries three rewrites: <strong>sharper</strong> (measurable, with "done" defined), <strong>deeper</strong> (the problem underneath) and <strong>bolder</strong> (the version you wouldn't think to ask, like measuring instead of guessing). It checks that the rewrite is <strong>still your question</strong>. Then it answers. For a question with a factual answer, it skips all of this and just answers.</p>
+
+    {{STEAL sharpen title="The sharpen skill"}}
+    <p class="mono steal-note">In Claude Code, save it as <code>.claude/skills/sharpen/SKILL.md</code>. In Codex or any agent that reads an <code>AGENTS.md</code>, paste the body there. In a chat app, paste it into custom instructions.</p>
+
+    {{INTRO}}
+
+    {{ANALYSIS}}
+
+    {{STEAL skill-tests title="Test your own skill with real questions"}}
+
+    <h2 id="method">Method and limits</h2>
+    <ul>
+      <li>The questions are one person's, from one workshop, quoted as typed. The "must" lines were drafted by an agent and confirmed by that person.</li>
+      <li>Each question was run once per round, in a fresh session, and scored line by line by a judging session. Treat the totals as indications, not rates.</li>
+      <li>There is no controlled comparison against the same model without the skill. The one question that passed without it (the disk-space one) suggests capable models already measure when asked to; the skill matters most on direction questions.</li>
+    </ul>
+  </article>
+</main>
+{{FOOTER}}
+</body>
+</html>
