@@ -172,7 +172,52 @@ def gaps_fields() -> tuple[dict[str, str], dict[str, str]]:
     return {'{{GAPS_SUMMARY}}': summary, '__draft__': data.get('status') == 'draft'}, page
 
 
-PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields)}
+def asked_fields() -> tuple[dict[str, str], dict[str, str]]:
+    """Global and page fields for /asked/ from the owner-corrections dataset (absent until the data exists)."""
+    path = ROOT / 'data/asked.json'
+    if not path.is_file():
+        return {}, {}
+    data = json.loads(path.read_text())
+    t, a = data['totals'], data['agreement']
+    order = ['askable', 'needed_a_draft', 'agent_error', 'new_direction']
+    names = {'askable': 'A question would have done it', 'needed_a_draft': 'Needed something to look at',
+             'agent_error': 'The agent got it wrong', 'new_direction': 'The goal moved'}
+    by_id = {r['id']: r for r in data['labels']}
+    rows = [{'id': k, 'label': names[k], 'definition': by_id.get(k, {}).get('definition', ''), 'count': by_id.get(k, {}).get('count', 0)} for k in order]
+    n = t['corrections']
+    pct = lambda x, d: f'{round(x / d * 100)}%' if d else '0%'
+    kinds = data.get('by_kind', {})
+    kind_rows = sorted(kinds.items(), key=lambda kv: -sum(kv[1].values()))
+    cross = ('<table><thead><tr><th>Kind of work</th>' + ''.join(f'<th class="num">{escape(names[k])}</th>' for k in order) + '<th class="num">Total</th></tr></thead><tbody>'
+             + ''.join('<tr><td>' + escape(kd.replace('_', ' ')) + '</td>' + ''.join(f'<td class="num">{v.get(k, 0)}</td>' for k in order) + f'<td class="num">{sum(v.values())}</td></tr>' for kd, v in kind_rows)
+             + '</tbody></table>')
+    items = []
+    for e in data['corrections']:
+        lab = e.get('label_final')
+        text = e['correction'] + (f' → Question: {e["the_question"]}' if lab == 'askable' and e.get('the_question') else '')
+        items.append(ledger_item(lab, [e.get('date') or 'undated', public_project(e['project']), e.get('kind_of_work', '').replace('_', ' '), names.get(lab, lab)], text))
+    qs = data.get('questions', [])
+    q_variants = sum(1 for q in qs if q.get('form') == 'variants')
+    q_rework = sum(1 for q in qs if q.get('rework') == 'yes')
+    summary = escape(data.get('summary') or f'{n} times the owner corrected an agent, sorted by whether one question beforehand would have prevented it.', quote=True)
+    page = {
+        '{{STATS}}': stat_tiles([('owner corrections found', n), ('projects', t['projects']),
+                                 ('could have been prevented by one question', pct(by_id.get('askable', {}).get('count', 0), n)),
+                                 ('agreement between two independent readers', f'{a["percent"]}%')]),
+        '{{BARS}}': bar_rows(rows, 'corrections'), '{{CATEGORY_TABLE}}': def_table(rows, 'Verdict', 'corrections'),
+        '{{CROSS_TABLE}}': cross, '{{LEDGER}}': ''.join(items), '{{FILTERS}}': filter_buttons(rows), **common_fields(data),
+        '{{N_CORR}}': str(n), '{{N_PROJECTS}}': str(t['projects']), '{{N_Q}}': str(len(qs)), '{{Q_VARIANTS}}': str(q_variants),
+        '{{Q_QUESTIONS}}': str(len(qs) - q_variants), '{{Q_REWORK}}': str(q_rework),
+        '{{AGREE_PCT}}': f'{a["percent"]}%', '{{AGREE_N}}': str(a['agreed']), '{{KAPPA}}': f'{a["cohens_kappa"]:.2f}',
+        **{f'{{{{L_{k.upper()}}}}}': str(r['count']) for k, r in zip(order, rows)},
+        **{f'{{{{LPCT_{k.upper()}}}}}': pct(r['count'], n) for k, r in zip(order, rows)},
+        **{f'{{{{K_{kd.upper()}_{k.upper()}}}}}': str(v.get(k, 0)) for kd, v in kinds.items() for k in order},
+        **{f'{{{{K_{kd.upper()}_N}}}}': str(sum(v.values())) for kd, v in kinds.items()},
+    }
+    return {'{{ASKED_SUMMARY}}': summary, '__draft__': data.get('status') == 'draft'}, page
+
+
+PAGES = {'caught/index.html': ('caught', caught_fields), 'gaps/index.html': ('gaps', gaps_fields), 'asked/index.html': ('asked', asked_fields)}
 
 
 def build() -> None:

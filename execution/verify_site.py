@@ -100,6 +100,39 @@ def verify() -> list[str]:
     if sum(counted.values()) != data['totals']['findings_counted']:
         errors.append(f'totals.findings_counted {data["totals"]["findings_counted"]} != listed {sum(counted.values())}')
     errors.extend(verify_gaps())
+    errors.extend(verify_asked())
+    return errors
+
+
+def verify_asked() -> list[str]:
+    """Consistency checks for data/asked.json, when present."""
+    path = ROOT / 'data/asked.json'
+    if not path.is_file():
+        return []
+    errors: list[str] = []
+    data = json.loads(path.read_text())
+    labels = {'askable', 'needed_a_draft', 'agent_error', 'new_direction'}
+    events = data['corrections']
+    for e in events:
+        if not e.get('source') or not e.get('project'):
+            errors.append(f'asked: correction without source: {e.get("id")}')
+        for k in ('label_a', 'label_b', 'label_final'):
+            if e.get(k) not in labels:
+                errors.append(f'asked: {e.get("id")} has invalid {k}')
+        if e.get('label_final') == 'askable' and not e.get('the_question'):
+            errors.append(f'asked: askable {e.get("id")} without the_question')
+    for r in data['labels']:
+        n = sum(1 for e in events if e.get('label_final') == r['id'])
+        if n != r['count']:
+            errors.append(f'asked: label {r["id"]} count {r["count"]} != listed {n}')
+    if len(events) != data['totals']['corrections']:
+        errors.append('asked: totals.corrections differs from listed')
+    agreed = sum(1 for e in events if e.get('label_a') == e.get('label_b'))
+    a = data['agreement']
+    if a['n'] != len(events) or a['agreed'] != agreed or a['percent'] != round(agreed / len(events) * 100):
+        errors.append(f'asked: agreement {a["agreed"]}/{a["n"]} ({a["percent"]}%) != recomputed {agreed}/{len(events)}')
+    if len(data.get('questions', [])) != data['totals']['questions_asked']:
+        errors.append('asked: totals.questions_asked differs from listed')
     return errors
 
 

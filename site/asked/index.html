@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD title="What should the agent have asked? — Ask User Questions" description="{{ASKED_SUMMARY}}" path="/asked/"}}
+<script src="/src/post.js" defer></script>
+</head>
+<body id="top">
+{{HEADER}}
+<main id="main" class="wrap">
+  <article class="article">
+    <div class="dialog hero">
+      <span class="chip">Ask</span>
+      <h1 class="question">What should the agent <em>have asked?</em></h1>
+      <p class="lede">{{ASKED_SUMMARY}}</p>
+      <p class="byline mono">Data from the workshop's session logs · compiled {{GENERATED}}</p>
+    </div>
+
+    <div class="stats">{{STATS}}</div>
+
+    {{INTRO}}
+
+    <h2>Could a question have prevented it?</h2>
+    <figure class="chart" id="categories">
+      <figcaption>
+        <p class="chart-title">Owner corrections by what would have prevented them</p>
+        <p class="chart-sub">Final label after two independent readings · hover or focus a bar for its definition</p>
+      </figcaption>
+      <div class="bars" role="list">{{BARS}}</div>
+      <div class="tooltip" role="tooltip" aria-hidden="true"></div>
+      <details class="table-view"><summary>Show as a table</summary>{{CATEGORY_TABLE}}</details>
+      <details class="table-view"><summary>By kind of work</summary>{{CROSS_TABLE}}</details>
+    </figure>
+
+    {{ANALYSIS}}
+
+    <h2>Five that stuck</h2>
+    <ul>{{NOTABLE}}</ul>
+
+    <h2>The corrections</h2>
+    <p>Each correction, paraphrased. Where one question would have done it, the question is written out. Filter by verdict.</p>
+    <div class="filters" role="group" aria-label="Filter corrections by verdict">{{FILTERS}}</div>
+    <ul class="ledger" id="ledger">{{LEDGER}}</ul>
+
+    <h2 id="method">Method and limits</h2>
+    <p>{{METHOD}}</p>
+    <ul>{{CAVEATS}}</ul>
+  </article>
+</main>
+{{FOOTER}}
+</body>
+</html>

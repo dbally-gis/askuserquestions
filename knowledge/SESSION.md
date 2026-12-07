@@ -78,3 +78,5 @@ Feynman gap: Verify apex TLS on the homepage and flagship page once Render issue
 - Status: live. Verdict: pending.
 - S.D.G.: serves people who end agent sessions with a "what I didn't check" line, by showing which of those lines ever get answered and which only a person can close.
 - Feynman gap: outcomes come from written records only; a phone check or playtest nobody wrote down is invisible, and t9-words supplies 73 of the 200 traced gaps, so its release habits dominate the closures.
+- 2026-12-07 05:29 — commit: Record /gaps/ release and directive learnings | directives/write_auq_post.md,knowledge/SESSION.md,task.md
+- 2026-12-07 05:32 — commit: Start /asked/ post contract | task.md
